@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuminaLearn — Next-Generation Student & Teacher Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f1f3f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-text: #ffffff;
+      --success: #10b981;
+      --success-soft: #d1fae5;
+      --warning: #f59e0b;
+      --warning-soft: #fef3c7;
+      --danger: #ef4444;
+      --danger-soft: #fee2e2;
+      --info: #0ea5e9;
+      --info-soft: #e0f2fe;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.14);
+      --shadow-lg: 0 20px 45px -18px rgba(15, 23, 42, 0.22);
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --sidebar-w: 260px;
+      --sidebar-collapsed-w: 76px;
+      --topbar-h: 64px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font-family: inherit; font-size: 0.92rem; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: var(--accent); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.28); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.45); }
+
+    /* Utility classes */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .gap-5 { gap: 20px; }
+    .gap-6 { gap: 24px; }
+    .w-full { width: 100%; }
+    .text-sm { font-size: 0.85rem; }
+    .text-xs { font-size: 0.75rem; }
+    .text-lg { font-size: 1.15rem; }
+    .text-xl { font-size: 1.35rem; }
+    .text-2xl { font-size: 1.65rem; }
+    .text-muted { color: var(--text-muted); }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-5 { margin-top: 20px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-5 { margin-bottom: 20px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 16px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.88rem;
+      transition: all var(--transition); white-space: nowrap;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-lg { padding: 12px 22px; font-size: 0.96rem; }
+    .btn-primary { background: var(--accent); color: var(--accent-text); box-shadow: 0 4px 12px -4px rgba(79, 70, 229, 0.45); }
+    .btn-primary:hover { filter: brightness(0.92); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--border); }
+    .btn-ghost { color: var(--text-muted); }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success-soft); color: #047857; }
+    .btn-success:hover { background: var(--success); color: #fff; }
+    .btn-icon { width: 38px; height: 38px; padding: 0; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Forms */
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+    .input, .select, .textarea {
+      width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .textarea { resize: vertical; min-height: 86px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    /* Cards & Badges */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: rgba(99, 102, 241, 0.35); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+      border-radius: 99px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.01em;
+    }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-success { background: var(--success-soft); color: #047857; }
+    .badge-warning { background: var(--warning-soft); color: #b45309; }
+    .badge-danger { background: var(--danger-soft); color: #b91c1c; }
+    .badge-info { background: var(--info-soft); color: #0369a1; }
+    .badge-neutral { background: var(--surface-2); color: var(--text-muted); }
+
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; color: #fff; background: var(--accent); overflow: hidden; flex-shrink: 0;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-sm { width: 28px; height: 28px; font-size: 0.72rem; }
+    .avatar-lg { width: 64px; height: 64px; font-size: 1.4rem; }
+
+    /* Auth Screen */
+    .auth-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(79, 70, 229, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(14, 165, 233, 0.16), transparent 40%),
+        var(--bg);
+    }
+    .auth-card {
+      width: 100%; max-width: 980px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; box-shadow: var(--shadow-lg); overflow: hidden;
+      display: grid; grid-template-columns: 1.05fr 1fr;
+    }
+    .auth-hero {
+      padding: 44px; color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(145deg, #312e81 0%, #4f46e5 52%, #0ea5e9 100%);
+      position: relative; overflow: hidden;
+    }
+    .auth-hero::after {
+      content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); top: -70px; right: -70px;
+    }
+    .auth-form-wrap { padding: 40px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); padding: 4px; border-radius: 10px; margin-bottom: 20px; }
+    .auth-tab { padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; color: var(--text-muted); transition: all var(--transition); }
+    .auth-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+    .role-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .role-option {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; text-align: left;
+      transition: all var(--transition); background: var(--surface);
+    }
+    .role-option.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* App Shell */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w); background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 40;
+      transition: width var(--transition), transform var(--transition);
+    }
+    .sidebar.collapsed { width: var(--sidebar-collapsed-w); }
+    .sidebar-brand {
+      height: var(--topbar-h); display: flex; align-items: center; gap: 12px; padding: 0 18px;
+      border-bottom: 1px solid var(--border); flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800;
+      box-shadow: 0 6px 14px -6px rgba(79,70,229,0.55);
+    }
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; }
+    .nav-section-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; padding: 10px 12px 4px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
+      color: var(--text-muted); font-weight: 500; font-size: 0.9rem; width: 100%; text-align: left;
+      transition: all var(--transition); position: relative;
+    }
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .nav-item .nav-badge {
+      margin-left: auto; background: var(--danger); color: #fff; font-size: 0.7rem; font-weight: 700;
+      min-width: 20px; height: 20px; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
+    }
+    .sidebar.collapsed .hide-collapsed { display: none; }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 11px; }
+    .sidebar.collapsed .nav-badge { position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; font-size: 0.62rem; }
+    .sidebar-footer { padding: 12px; border-top: 1px solid var(--border); }
+
+    .main-area { flex: 1; margin-left: var(--sidebar-w); display: flex; flex-direction: column; min-width: 0; transition: margin-left var(--transition); }
+    .sidebar.collapsed + .main-area { margin-left: var(--sidebar-collapsed-w); }
+
+    .topbar {
+      height: var(--topbar-h); background: var(--surface); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 0 24px; position: sticky; top: 0; z-index: 30;
+    }
+    .search-box {
+      display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 12px; width: 100%; max-width: 340px;
+    }
+    .search-box input { background: transparent; border: none; outline: none; width: 100%; font-size: 0.88rem; }
+    .content { padding: 24px; flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; }
+
+    /* Classroom banner & isolated theme wrapper */
+    .classroom-scope { border-radius: var(--radius-lg); }
+    .classroom-banner {
+      border-radius: var(--radius-lg); padding: 28px; color: #fff; position: relative; overflow: hidden;
+      min-height: 165px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .classroom-banner::after {
+      content: ""; position: absolute; right: -40px; bottom: -55px; width: 220px; height: 220px;
+      border-radius: 50%; background: rgba(255,255,255,0.12);
+    }
+    .class-card-banner {
+      height: 108px; border-radius: 12px 12px 0 0; padding: 16px; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
+    }
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 10px 16px; font-weight: 600; font-size: 0.88rem; color: var(--text-muted);
+      border-bottom: 2px solid transparent; white-space: nowrap; transition: all var(--transition);
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* Theme Grid */
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .theme-swatch {
+      border: 2px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer;
+      background: var(--surface); text-align: left; transition: all var(--transition);
+    }
+    .theme-swatch:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .theme-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .theme-preview { height: 58px; padding: 8px; display: flex; align-items: flex-end; justify-content: space-between; }
+    .theme-meta { padding: 8px 10px; }
+
+    /* Calendar */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .cal-head { background: var(--surface-2); padding: 10px 8px; font-size: 0.78rem; font-weight: 700; text-align: center; color: var(--text-muted); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .cal-cell { min-height: 104px; padding: 6px; background: var(--surface); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+    .cal-cell.other-month { background: var(--surface-2); opacity: 0.6; }
+    .cal-cell.today .cal-day { background: var(--accent); color: #fff; }
+    .cal-day { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 600; }
+    .event-chip {
+      font-size: 0.71rem; font-weight: 600; padding: 3px 6px; border-radius: 5px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; text-align: left;
+    }
+
+    /* Modals & Toasts */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(3px);
+      display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+      animation: fadeIn 0.16s ease;
+    }
+    .modal {
+      width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg); padding: 24px; animation: scaleIn 0.18s ease;
+    }
+    .modal-lg { max-width: 780px; }
+    .toast-wrap { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 200; }
+    .toast {
+      background: #0f172a; color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 0.88rem;
+      box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 10px; max-width: 340px;
+      animation: slideUp 0.2s ease;
+    }
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+
+    /* Popover */
+    .popover {
+      position: absolute; top: 52px; right: 0; width: 320px; max-width: 90vw;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: var(--shadow-lg); z-index: 60; overflow: hidden;
+    }
+
+    /* Focus Timer */
+    .timer-display { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+    /* Prototype Banner */
+    .proto-banner {
+      margin-top: 28px; padding: 12px 16px; border-radius: 12px;
+      background: var(--surface-2); border: 1px dashed var(--border);
+      font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 10px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scaleIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center; padding: 40px 20px; border: 1.5px dashed var(--border);
+      border-radius: var(--radius); color: var(--text-muted);
+    }
+
+    /* Mobile Sidebar Overlay */
+    .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 35; }
+    .hamburger { display: none; }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .auth-card { grid-template-columns: 1fr; }
+      .auth-hero { padding: 28px; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); width: var(--sidebar-w) !important; }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-overlay.open { display: block; }
+      .main-area { margin-left: 0 !important; }
+      .hamburger { display: inline-flex; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .content { padding: 16px; }
+      .topbar { padding: 0 14px; }
+      .cal-cell { min-height: 70px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-wrap"></div>
+
+  <script>
+    /* =====================================================================
+       LuminaLearn — Complete Single-File Learning Platform (ES6+)
+       Storage: localStorage (key: luminalearn_state_v1)
+       Note: Production deployments must use server-side auth & database.
+    ===================================================================== */
+
+    const STORAGE_KEY = 'luminalearn_state_v1';
+
+    // ---------- 1. INLINE SVG ICONS ----------
+    const ICONS = {
+      home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+      classes: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      tasks: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+      video: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
+      megaphone: '<path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+      workspace: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+      bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+      user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+      plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+      search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+      menu: '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
+      x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+      copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+      trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+      edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+      pin: '<line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/>',
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      palette: '<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.96 6.01 17.46 2 12 2z"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      chevronLeft: '<polyline points="15 18 9 12 15 6"/>',
+      chevronRight: '<polyline points="9 18 15 12 9 6"/>',
+      external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+      link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+      users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+      clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>'
+    };
+    const icon = (name, size = 18) =>
+      `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+
+    // ---------- 2. 26 PERSONAL WORKSPACE THEMES ----------
+    const PERSONAL_THEMES = [
+      { id: 'minimalist', name: 'Minimalist', style: 'Minimal', bg: '#f8fafc', surface: '#ffffff', surface2: '#f1f5f9', text: '#0f172a', muted: '#64748b', border: '#e2e8f0', accent: '#111827', soft: '#e5e7eb' },
+      { id: 'modern-slate', name: 'Modern Slate', style: 'Modern', bg: '#f1f5f9', surface: '#ffffff', surface2: '#e2e8f0', text: '#0f172a', muted: '#475569', border: '#cbd5e1', accent: '#334155', soft: '#e2e8f0' },
+      { id: 'midnight-dark', name: 'Midnight Dark', style: 'Dark', bg: '#0b1120', surface: '#111827', surface2: '#1e293b', text: '#f1f5f9', muted: '#94a3b8', border: '#1e293b', accent: '#6366f1', soft: '#1e1b4b' },
+      { id: 'pure-light', name: 'Pure Light', style: 'Light', bg: '#ffffff', surface: '#ffffff', surface2: '#f8fafc', text: '#0f172a', muted: '#64748b', border: '#e2e8f0', accent: '#2563eb', soft: '#dbeafe' },
+      { id: 'soft-pastel', name: 'Soft Pastel', style: 'Pastel', bg: '#fdf4ff', surface: '#ffffff', surface2: '#fae8ff', text: '#3b0764', muted: '#7e22ce', border: '#f5d0fe', accent: '#a855f7', soft: '#f3e8ff' },
+      { id: 'forest-nature', name: 'Forest Nature', style: 'Nature', bg: '#f0fdf4', surface: '#ffffff', surface2: '#dcfce7', text: '#14532d', muted: '#166534', border: '#bbf7d0', accent: '#15803d', soft: '#dcfce7' },
+      { id: 'sunset-gradient', name: 'Sunset Gradient', style: 'Gradient', bg: '#fff7ed', surface: '#ffffff', surface2: '#ffedd5', text: '#431407', muted: '#9a3412', border: '#fed7aa', accent: '#ea580c', soft: '#ffedd5' },
+      { id: 'cyber-futuristic', name: 'Cyber Futuristic', style: 'Futuristic', bg: '#09090b', surface: '#121218', surface2: '#1e1e2a', text: '#f4f4f5', muted: '#a1a1aa', border: '#27272a', accent: '#06b6d4', soft: '#083344' },
+      { id: 'glassmorphism', name: 'Glassmorphism', style: 'Glass', bg: '#eef2ff', surface: 'rgba(255,255,255,0.88)', surface2: '#e0e7ff', text: '#1e1b4b', muted: '#4338ca', border: '#c7d2fe', accent: '#4f46e5', soft: '#e0e7ff' },
+      { id: 'material-indigo', name: 'Material Indigo', style: 'Material', bg: '#f6f7fb', surface: '#ffffff', surface2: '#eef2ff', text: '#111827', muted: '#6b7280', border: '#e5e7eb', accent: '#4f46e5', soft: '#eef2ff' },
+      { id: 'classic-academic', name: 'Classic Academic', style: 'Academic', bg: '#faf8f3', surface: '#fffdf8', surface2: '#f2ece1', text: '#1c1917', muted: '#57534e', border: '#e7e0d2', accent: '#7c2d12', soft: '#f5e6df' },
+      { id: 'vibrant-coral', name: 'Vibrant Coral', style: 'Colorful', bg: '#fff1f2', surface: '#ffffff', surface2: '#ffe4e6', text: '#4c0519', muted: '#9f1239', border: '#fecdd3', accent: '#e11d48', soft: '#ffe4e6' },
+      { id: 'royal-velvet', name: 'Royal Velvet', style: 'Elegant', bg: '#13091f', surface: '#1e1030', surface2: '#2c1845', text: '#f5f3ff', muted: '#c4b5fd', border: '#3b215c', accent: '#a855f7', soft: '#3b0764' },
+      { id: 'cosmic-space', name: 'Cosmic Space', style: 'Space', bg: '#070b1a', surface: '#0f172a', surface2: '#1e293b', text: '#e2e8f0', muted: '#94a3b8', border: '#1e293b', accent: '#38bdf8', soft: '#0c4a6e' },
+      { id: 'nordic-frost', name: 'Nordic Frost', style: 'Minimal', bg: '#f0f9ff', surface: '#ffffff', surface2: '#e0f2fe', text: '#0c4a6e', muted: '#0369a1', border: '#bae6fd', accent: '#0284c7', soft: '#e0f2fe' },
+      { id: 'desert-sand', name: 'Desert Sand', style: 'Nature', bg: '#fefce8', surface: '#fffef7', surface2: '#fef3c7', text: '#451a03', muted: '#92400e', border: '#fde68a', accent: '#b45309', soft: '#fef3c7' },
+      { id: 'emerald-mint', name: 'Emerald Mint', style: 'Modern', bg: '#ecfdf5', surface: '#ffffff', surface2: '#d1fae5', text: '#064e3b', muted: '#047857', border: '#a7f3d0', accent: '#059669', soft: '#d1fae5' },
+      { id: 'rose-quartz', name: 'Rose Quartz', style: 'Pastel', bg: '#fdf2f8', surface: '#ffffff', surface2: '#fce7f3', text: '#500724', muted: '#9d174d', border: '#fbcfe8', accent: '#db2777', soft: '#fce7f3' },
+      { id: 'amber-glow', name: 'Amber Glow', style: 'Warm', bg: '#fffbeb', surface: '#ffffff', surface2: '#fef3c7', text: '#451a03', muted: '#92400e', border: '#fde68a', accent: '#d97706', soft: '#fef3c7' },
+      { id: 'ocean-breeze', name: 'Ocean Breeze', style: 'Nature', bg: '#ecfeff', surface: '#ffffff', surface2: '#cffafe', text: '#164e63', muted: '#0e7490', border: '#a5f3fc', accent: '#0891b2', soft: '#cffafe' },
+      { id: 'monochrome', name: 'Monochrome', style: 'Minimal', bg: '#f4f4f5', surface: '#ffffff', surface2: '#e4e4e7', text: '#18181b', muted: '#52525b', border: '#d4d4d8', accent: '#27272a', soft: '#e4e4e7' },
+      { id: 'lavender-dream', name: 'Lavender Dream', style: 'Pastel', bg: '#f5f3ff', surface: '#ffffff', surface2: '#ede9fe', text: '#2e1065', muted: '#5b21b6', border: '#ddd6fe', accent: '#7c3aed', soft: '#ede9fe' },
+      { id: 'tokyo-neon', name: 'Tokyo Neon', style: 'Futuristic', bg: '#0b0a14', surface: '#151326', surface2: '#221e3a', text: '#fdf4ff', muted: '#c084fc', border: '#2e294e', accent: '#ec4899', soft: '#500724' },
+      { id: 'matcha-latte', name: 'Matcha Latte', style: 'Nature', bg: '#f4f7f1', surface: '#ffffff', surface2: '#e5ecde', text: '#283618', muted: '#4f6232', border: '#d2dec5', accent: '#588157', soft: '#e5ecde' },
+      { id: 'copper-studio', name: 'Copper Studio', style: 'Elegant', bg: '#faf5f0', surface: '#ffffff', surface2: '#f3e7dc', text: '#3e2723', muted: '#6d4c41', border: '#e6d3c3', accent: '#9a5b32', soft: '#f3e7dc' },
+      { id: 'espresso-dark', name: 'Espresso Dark', style: 'Dark', bg: '#16110e', surface: '#211a16', surface2: '#2d241f', text: '#f5ebe0', muted: '#c6b3a4', border: '#382d27', accent: '#d97706', soft: '#3d2508' }
+    ];
+
+    // ---------- 3. 40 CLASSROOM THEMES ----------
+    const CLASSROOM_THEMES = [
+      // Academic (6)
+      { id: 'cl-oxford', name: 'Oxford Navy', cat: 'Academic', banner: 'linear-gradient(135deg,#1e3a8a,#3b82f6)', accent: '#1d4ed8', soft: '#dbeafe' },
+      { id: 'cl-ivy', name: 'Ivy League', cat: 'Academic', banner: 'linear-gradient(135deg,#14532d,#16a34a)', accent: '#15803d', soft: '#dcfce7' },
+      { id: 'cl-crimson', name: 'Crimson Scholar', cat: 'Academic', banner: 'linear-gradient(135deg,#7f1d1d,#dc2626)', accent: '#b91c1c', soft: '#fee2e2' },
+      { id: 'cl-parchment', name: 'Library Gold', cat: 'Academic', banner: 'linear-gradient(135deg,#78350f,#d97706)', accent: '#b45309', soft: '#fef3c7' },
+      { id: 'cl-chalkboard', name: 'Slate Chalk', cat: 'Academic', banner: 'linear-gradient(135deg,#1e293b,#475569)', accent: '#334155', soft: '#e2e8f0' },
+      { id: 'cl-cambridge', name: 'Cambridge Teal', cat: 'Academic', banner: 'linear-gradient(135deg,#134e4a,#0d9488)', accent: '#0f766e', soft: '#ccfbf1' },
+      // Nature (6)
+      { id: 'cl-pine', name: 'Alpine Pine', cat: 'Nature', banner: 'linear-gradient(135deg,#064e3b,#10b981)', accent: '#059669', soft: '#d1fae5' },
+      { id: 'cl-ocean', name: 'Pacific Wave', cat: 'Nature', banner: 'linear-gradient(135deg,#0c4a6e,#06b6d4)', accent: '#0284c7', soft: '#e0f2fe' },
+      { id: 'cl-savanna', name: 'Golden Savanna', cat: 'Nature', banner: 'linear-gradient(135deg,#92400e,#f59e0b)', accent: '#d97706', soft: '#fef3c7' },
+      { id: 'cl-moss', name: 'Moss Garden', cat: 'Nature', banner: 'linear-gradient(135deg,#365314,#65a30d)', accent: '#4d7c0f', soft: '#ecfccb' },
+      { id: 'cl-lagoon', name: 'Tropical Lagoon', cat: 'Nature', banner: 'linear-gradient(135deg,#155e75,#22d3ee)', accent: '#0891b2', soft: '#cffafe' },
+      { id: 'cl-cherry', name: 'Cherry Blossom', cat: 'Nature', banner: 'linear-gradient(135deg,#9d174d,#f472b6)', accent: '#db2777', soft: '#fce7f3' },
+      // Tech / Futuristic (6)
+      { id: 'cl-cyber', name: 'Cyber Matrix', cat: 'Tech', banner: 'linear-gradient(135deg,#0f172a,#06b6d4)', accent: '#0891b2', soft: '#cffafe' },
+      { id: 'cl-quantum', name: 'Quantum Indigo', cat: 'Tech', banner: 'linear-gradient(135deg,#312e81,#6366f1)', accent: '#4f46e5', soft: '#e0e7ff' },
+      { id: 'cl-neon', name: 'Synthwave Pulse', cat: 'Tech', banner: 'linear-gradient(135deg,#581c87,#ec4899)', accent: '#c026d3', soft: '#fae8ff' },
+      { id: 'cl-neural', name: 'Neural Violet', cat: 'Tech', banner: 'linear-gradient(135deg,#1e1b4b,#7c3aed)', accent: '#7c3aed', soft: '#ede9fe' },
+      { id: 'cl-circuit', name: 'Silicon Blue', cat: 'Tech', banner: 'linear-gradient(135deg,#172554,#2563eb)', accent: '#2563eb', soft: '#dbeafe' },
+      { id: 'cl-hyper', name: 'Hyper Emerald', cat: 'Tech', banner: 'linear-gradient(135deg,#022c22,#14b8a6)', accent: '#0d9488', soft: '#ccfbf1' },
+      // Pastel / Soft (6)
+      { id: 'cl-lilac', name: 'Soft Lilac', cat: 'Pastel', banner: 'linear-gradient(135deg,#8b5cf6,#c4b5fd)', accent: '#7c3aed', soft: '#f5f3ff' },
+      { id: 'cl-peach', name: 'Peach Sorbet', cat: 'Pastel', banner: 'linear-gradient(135deg,#fb7185,#fdba74)', accent: '#f43f5e', soft: '#fff1f2' },
+      { id: 'cl-sky', name: 'Cloud Sky', cat: 'Pastel', banner: 'linear-gradient(135deg,#38bdf8,#a5b4fc)', accent: '#0284c7', soft: '#f0f9ff' },
+      { id: 'cl-mint', name: 'Mint Mist', cat: 'Pastel', banner: 'linear-gradient(135deg,#34d399,#67e8f9)', accent: '#059669', soft: '#ecfdf5' },
+      { id: 'cl-blush', name: 'Rose Blush', cat: 'Pastel', banner: 'linear-gradient(135deg,#f472b6,#fda4af)', accent: '#db2777', soft: '#fdf2f8' },
+      { id: 'cl-butter', name: 'Honey Butter', cat: 'Pastel', banner: 'linear-gradient(135deg,#f59e0b,#fde047)', accent: '#d97706', soft: '#fffbeb' },
+      // Gradients (6)
+      { id: 'cl-aurora', name: 'Northern Aurora', cat: 'Gradients', banner: 'linear-gradient(135deg,#0ea5e9,#10b981,#6366f1)', accent: '#0284c7', soft: '#e0f2fe' },
+      { id: 'cl-sunset', name: 'Horizon Sunset', cat: 'Gradients', banner: 'linear-gradient(135deg,#ea580c,#db2777)', accent: '#e11d48', soft: '#ffe4e6' },
+      { id: 'cl-berry', name: 'Wild Berry', cat: 'Gradients', banner: 'linear-gradient(135deg,#7e22ce,#e11d48)', accent: '#9333ea', soft: '#f3e8ff' },
+      { id: 'cl-mango', name: 'Mango Tango', cat: 'Gradients', banner: 'linear-gradient(135deg,#f97316,#facc15)', accent: '#ea580c', soft: '#ffedd5' },
+      { id: 'cl-cosmic', name: 'Cosmic Drift', cat: 'Gradients', banner: 'linear-gradient(135deg,#4f46e5,#ec4899)', accent: '#6366f1', soft: '#eef2ff' },
+      { id: 'cl-glacier', name: 'Glacier Flow', cat: 'Gradients', banner: 'linear-gradient(135deg,#0369a1,#2dd4bf)', accent: '#0891b2', soft: '#cffafe' },
+      // Bold / Modern (5)
+      { id: 'cl-electric', name: 'Electric Royal', cat: 'Bold', banner: 'linear-gradient(135deg,#2563eb,#4f46e5)', accent: '#2563eb', soft: '#dbeafe' },
+      { id: 'cl-scarlet', name: 'Studio Scarlet', cat: 'Bold', banner: 'linear-gradient(135deg,#dc2626,#f97316)', accent: '#dc2626', soft: '#fee2e2' },
+      { id: 'cl-emerald', name: 'Bold Jade', cat: 'Bold', banner: 'linear-gradient(135deg,#047857,#34d399)', accent: '#059669', soft: '#d1fae5' },
+      { id: 'cl-magenta', name: 'Pop Magenta', cat: 'Bold', banner: 'linear-gradient(135deg,#be185d,#a855f7)', accent: '#be185d', soft: '#fce7f3' },
+      { id: 'cl-cobalt', name: 'Cobalt Modern', cat: 'Bold', banner: 'linear-gradient(135deg,#1d4ed8,#0ea5e9)', accent: '#1d4ed8', soft: '#dbeafe' },
+      // Dark / Moody (5)
+      { id: 'cl-obsidian', name: 'Obsidian Core', cat: 'Dark', banner: 'linear-gradient(135deg,#09090b,#27272a)', accent: '#3f3f46', soft: '#f4f4f5' },
+      { id: 'cl-midnight', name: 'Midnight Sea', cat: 'Dark', banner: 'linear-gradient(135deg,#020617,#1e3a8a)', accent: '#1e40af', soft: '#dbeafe' },
+      { id: 'cl-plum', name: 'Deep Plum', cat: 'Dark', banner: 'linear-gradient(135deg,#2e1065,#581c87)', accent: '#6b21a8', soft: '#f3e8ff' },
+      { id: 'cl-charcoal', name: 'Carbon Ember', cat: 'Dark', banner: 'linear-gradient(135deg,#18181b,#9a3412)', accent: '#c2410c', soft: '#ffedd5' },
+      { id: 'cl-abyss', name: 'Abyss Teal', cat: 'Dark', banner: 'linear-gradient(135deg,#042f2e,#115e59)', accent: '#0f766e', soft: '#ccfbf1' }
+    ];
+
+    // ---------- 4. HELPERS ----------
+    const uid = (prefix = 'id') => `${prefix}_${Math.random().toString(36).slice(2, 9)}_${Date.now().toString(36)}`;
+    const todayStr = (offsetDays = 0) => {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    };
+    const esc = (s = '') => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const initials = (name = '') => name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+    const formatDate = (iso) => {
+      if (!iso) return '—';
+      const d = new Date(iso + (iso.length === 10 ? 'T00:00:00' : ''));
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    };
+    const copyText = (text, label = 'Copied to clipboard') => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast(label, 'success'); }
+      catch { toast('Could not copy text', 'error'); }
+      ta.remove();
+    };
+    const getPersonalTheme = (id) => PERSONAL_THEMES.find(t => t.id === id) || PERSONAL_THEMES[9];
+    const getClassroomTheme = (id) => CLASSROOM_THEMES.find(t => t.id === id) || CLASSROOM_THEMES[0];
+
+    const EVENT_COLORS = {
+      Homework: { bg: '#dbeafe', color: '#1d4ed8' },
+      Project: { bg: '#ede9fe', color: '#6d28d9' },
+      Exam: { bg: '#fee2e2', color: '#b91c1c' },
+      Holiday: { bg: '#d1fae5', color: '#047857' },
+      Celebration: { bg: '#fce7f3', color: '#be185d' },
+      Activity: { bg: '#fef3c7', color: '#b45309' },
+      Announcement: { bg: '#e0f2fe', color: '#0369a1' },
+      Personal: { bg: '#f1f5f9', color: '#334155' },
+      Study: { bg: '#dcfce7', color: '#166534' },
+      Birthday: { bg: '#fae8ff', color: '#a21caf' },
+      Reminder: { bg: '#ffedd5', color: '#c2410c' }
+    };
+
+    // ---------- 5. INITIAL SEED DATA ----------
+    function createSeedState() {
+      const t1 = 'u_teacher_1';
+      const s1 = 'u_student_1';
+      const s2 = 'u_student_2';
+      const s3 = 'u_student_3';
+      return {
+        currentUserId: null,
+        users: [
+          {
+            id: t1, role: 'teacher', name: 'Dr. Elena Vance', email: 'teacher@lumina.edu', password: 'demo123',
+            bio: 'Senior Lecturer in Computer Science & Applied AI. Passionate about interactive learning.',
+            avatarUrl: '', color: '#4f46e5', personalTheme: 'material-indigo',
+            notificationsEnabled: true, emailDigest: true
+          },
+          {
+            id: s1, role: 'student', name: 'Alex Rivera', email: 'student@lumina.edu', password: 'demo123',
+            bio: 'Undergraduate student majoring in Software Engineering & UX Design.',
+            avatarUrl: '', color: '#0ea5e9', personalTheme: 'material-indigo',
+            notificationsEnabled: true, emailDigest: false
+          },
+          {
+            id: s2, role: 'student', name: 'Maya Lin', email: 'maya@lumina.edu', password: 'demo123',
+            bio: 'Data science enthusiast and robotics club lead.',
+            avatarUrl: '', color: '#10b981', personalTheme: 'emerald-mint',
+            notificationsEnabled: true, emailDigest: false
+          },
+          {
+            id: s3, role: 'student', name: 'Liam Chen', email: 'liam@lumina.edu', password: 'demo123',
+            bio: 'Full-stack developer learning distributed systems.',
+            avatarUrl: '', color: '#f59e0b', personalTheme: 'nordic-frost',
+            notificationsEnabled: true, emailDigest: false
+          }
+        ],
+        classrooms: [
+          {
+            id: 'c_1', ownerId: t1, name: 'Computer Science 201', subject: 'Algorithms & Data Structures',
+            description: 'Core algorithmic thinking, graphs, dynamic programming, and complexity analysis.',
+            code: 'CS201-LUM', joinEnabled: true, requireApproval: false,
+            inviteActive: true, inviteToken: 'lumina-cs201-x9k2', themeId: 'cl-quantum'
+          },
+          {
+            id: 'c_2', ownerId: t1, name: 'Modern UI/UX Studio', subject: 'Human-Computer Interaction',
+            description: 'Design systems, typography, usability testing, and interactive prototyping.',
+            code: 'UX404-ART', joinEnabled: true, requireApproval: true,
+            inviteActive: true, inviteToken: 'lumina-ux404-m4p7', themeId: 'cl-sunset'
+          },
+          {
+            id: 'c_3', ownerId: t1, name: 'Applied Physics Lab', subject: 'Mechanics & Optics',
+            description: 'Weekly lab simulations, experimental error analysis, and optics projects.',
+            code: 'PHY110-LAB', joinEnabled: true, requireApproval: false,
+            inviteActive: true, inviteToken: 'lumina-phy110-z3w8', themeId: 'cl-pine'
+          }
+        ],
+        memberships: [
+          { id: 'm_1', classroomId: 'c_1', userId: s1, status: 'approved', joinedAt: todayStr(-14) },
+          { id: 'm_2', classroomId: 'c_1', userId: s2, status: 'approved', joinedAt: todayStr(-12) },
+          { id: 'm_3', classroomId: 'c_2', userId: s1, status: 'approved', joinedAt: todayStr(-10) },
+          { id: 'm_4', classroomId: 'c_2', userId: s3, status: 'pending', joinedAt: todayStr(-1) },
+          { id: 'm_5', classroomId: 'c_3', userId: s2, status: 'approved', joinedAt: todayStr(-8) }
+        ],
+        assignments: [
+          {
+            id: 'a_1', classroomId: 'c_1', ownerId: t1,
+            title: 'Graph Traversal & Shortest Path Lab',
+            description: 'Implement Dijkstra and A* search on a weighted city grid and submit a concise benchmark report comparing visited nodes.',
+            dueDate: todayStr(3), points: 100, attachment: 'dijkstra_starter_pack.pdf', createdAt: todayStr(-4)
+          },
+          {
+            id: 'a_2', classroomId: 'c_1', ownerId: t1,
+            title: 'Dynamic Programming Problem Set #3',
+            description: 'Solve 4 classic DP problems (Knapsack, Edit Distance, Coin Change, LIS) with recurrence proofs.',
+            dueDate: todayStr(7), points: 50, attachment: 'dp_worksheet.pdf', createdAt: todayStr(-2)
+          },
+          {
+            id: 'a_3', classroomId: 'c_2', ownerId: t1,
+            title: 'Design System Color & Type Audit',
+            description: 'Audit an educational web app for WCAG AA contrast, spacing rhythm, and responsive hierarchy.',
+            dueDate: todayStr(-1), points: 75, attachment: 'audit_rubric.pdf', createdAt: todayStr(-9)
+          },
+          {
+            id: 'a_4', classroomId: 'c_3', ownerId: t1,
+            title: 'Laser Diffraction Error Analysis',
+            description: 'Upload your measurement table and calculate percentage uncertainty for wavelength estimates.',
+            dueDate: todayStr(5), points: 60, attachment: 'lab_sheet_4.pdf', createdAt: todayStr(-3)
+          }
+        ],
+        submissions: [
+          {
+            id: 'sub_1', assignmentId: 'a_3', studentId: s1, status: 'graded',
+            text: 'Completed full WCAG contrast audit with recommended token improvements.',
+            attachment: 'alex_ux_audit.pdf', submittedAt: todayStr(-2), grade: 72,
+            feedback: 'Excellent visual breakdown and actionable color token suggestions!'
+          },
+          {
+            id: 'sub_2', assignmentId: 'a_1', studentId: s2, status: 'submitted',
+            text: 'Implemented both Dijkstra and A* with Manhattan heuristic. Benchmark PDF attached.',
+            attachment: 'maya_graph_lab.pdf', submittedAt: todayStr(-1), grade: null, feedback: ''
+          }
+        ],
+        announcements: [
+          {
+            id: 'an_1', classroomId: 'c_1', authorId: t1, pinned: true, allowComments: true,
+            title: 'Welcome to Week 6 — Midterm Review Session',
+            body: 'We will hold an interactive Q&A reviewing Trees, Graphs, and Big-O notation this Thursday. Please bring your toughest practice problems!',
+            attachment: 'midterm_study_guide.pdf', createdAt: todayStr(-2)
+          },
+          {
+            id: 'an_2', classroomId: 'c_2', authorId: t1, pinned: false, allowComments: true,
+            title: 'Guest Critique with Senior Product Designer',
+            body: 'Excited to share that we have a live portfolio critique scheduled next week. Keep your Figma links updated.',
+            attachment: '', createdAt: todayStr(-1)
+          }
+        ],
+        comments: [
+          { id: 'cm_1', announcementId: 'an_1', authorId: s1, text: 'Will the review session also be recorded for later revision?', createdAt: todayStr(-1) },
+          { id: 'cm_2', announcementId: 'an_1', authorId: t1, text: 'Yes! I will post the recording link right after the session.', createdAt: todayStr(-1) }
+        ],
+        meetings: [
+          {
+            id: 'mt_1', classroomId: 'c_1', ownerId: t1,
+            title: 'Algorithms Live Q&A & Midterm Prep',
+            description: 'Interactive walkthrough of Dijkstra’s algorithm and exam tips.',
+            date: todayStr(1), startTime: '16:00', endTime: '17:00',
+            link: 'https://meet.google.com/lumina-cs201-prep'
+          },
+          {
+            id: 'mt_2', classroomId: 'c_2', ownerId: t1,
+            title: 'UI/UX Design Critique Workshop',
+            description: 'Peer feedback on mobile dashboard wireframes.',
+            date: todayStr(3), startTime: '14:30', endTime: '15:30',
+            link: 'https://teams.microsoft.com/l/meetup-join/lumina-ux'
+          }
+        ],
+        events: [
+          { id: 'ev_1', scope: 'classroom', classroomId: 'c_1', ownerId: t1, title: 'Graph Lab Deadline', description: 'Submit Dijkstra benchmark report before midnight.', date: todayStr(3), startTime: '23:59', endTime: '23:59', category: 'Homework', reminder: '1 day before' },
+          { id: 'ev_2', scope: 'classroom', classroomId: 'c_1', ownerId: t1, title: 'Midterm Examination', description: 'Covers Weeks 1–6 (Arrays to Graphs).', date: todayStr(8), startTime: '09:30', endTime: '11:30', category: 'Exam', reminder: '2 days before' },
+          { id: 'ev_3', scope: 'classroom', classroomId: 'c_2', ownerId: t1, title: 'Design Sprint Showcase', description: 'Team presentations in Studio B & online.', date: todayStr(5), startTime: '14:00', endTime: '16:00', category: 'Project', reminder: '1 hour before' },
+          { id: 'ev_4', scope: 'classroom', classroomId: 'c_1', ownerId: t1, title: 'Campus Founders Day', description: 'Holiday — no regular lectures.', date: todayStr(12), startTime: '00:00', endTime: '23:59', category: 'Holiday', reminder: 'None' },
+          { id: 'ev_5', scope: 'personal', classroomId: null, ownerId: s1, title: 'Deep Work: DP Practice', description: 'Focus block in library quiet zone.', date: todayStr(0), startTime: '18:00', endTime: '19:30', category: 'Study', reminder: '15 mins before' },
+          { id: 'ev_6', scope: 'personal', classroomId: null, ownerId: s1, title: 'Sister’s Birthday Dinner', description: 'Remember to pick up flowers.', date: todayStr(4), startTime: '19:30', endTime: '21:30', category: 'Birthday', reminder: '1 day before' }
+        ],
+        notes: [
+          { id: 'n_1', ownerId: s1, title: 'Dijkstra vs A* Quick Notes', content: 'A* adds a heuristic h(n) to g(n). If h(n) is admissible (never overestimates), A* guarantees the shortest path while exploring fewer nodes.', tag: 'CS201', pinned: true, updatedAt: todayStr(-1) },
+          { id: 'n_2', ownerId: s1, title: 'Personal Semester Goals', content: '1. Keep GPA above 3.8\n2. Build 2 polished UI case studies\n3. Practice 3 algorithm problems weekly.', tag: 'Goals', pinned: false, updatedAt: todayStr(-3) },
+          { id: 'n_3', ownerId: t1, title: 'Lecture 7 Prep Outline', content: 'Include live animation for Bellman-Ford negative cycle detection.', tag: 'Teaching', pinned: true, updatedAt: todayStr(-1) }
+        ],
+        todos: [
+          { id: 'td_1', ownerId: s1, title: 'Complete Dijkstra benchmark chart', priority: 'High', done: false, dueDate: todayStr(2) },
+          { id: 'td_2', ownerId: s1, title: 'Review UX critique notes from last class', priority: 'Medium', done: true, dueDate: todayStr(-1) },
+          { id: 'td_3', ownerId: s1, title: 'Book study room for Thursday prep', priority: 'Low', done: false, dueDate: todayStr(1) },
+          { id: 'td_4', ownerId: t1, title: 'Grade remaining Graph Lab submissions', priority: 'High', done: false, dueDate: todayStr(2) }
+        ],
+        reminders: [
+          { id: 'r_1', ownerId: s1, text: 'Bring laptop charger to CS201 midterm review', date: todayStr(1), time: '15:30' },
+          { id: 'r_2', ownerId: t1, text: 'Approve pending join request in Modern UI/UX Studio', date: todayStr(0), time: '17:00' }
+        ],
+        notifications: [
+          { id: 'nt_1', userId: s1, type: 'assignment', title: 'New assignment: Graph Traversal Lab', body: 'Due in 3 days in Computer Science 201.', read: false, createdAt: todayStr(-1) },
+          { id: 'nt_2', userId: s1, type: 'grade', title: 'Assignment Graded (72/75)', body: 'Dr. Vance graded "Design System Color & Type Audit".', read: false, createdAt: todayStr(-1) },
+          { id: 'nt_3', userId: s1, type: 'meeting', title: 'Upcoming Live Q&A Tomorrow', body: 'Algorithms Live Q&A starts at 16:00.', read: true, createdAt: todayStr(-2) },
+          { id: 'nt_4', userId: t1, type: 'join', title: 'New Join Request', body: 'Liam Chen requested to join Modern UI/UX Studio.', read: false, createdAt: todayStr(-1) },
+          { id: 'nt_5', userId: t1, type: 'submission', title: 'New Submission Received', body: 'Maya Lin submitted "Graph Traversal & Shortest Path Lab".', read: false, createdAt: todayStr(-1) }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) { console.warn('State load failed, resetting seed.', e); }
+      const seed = createSeedState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { toast('Storage quota exceeded. Please use smaller images.', 'error'); }
+    }
+
+    // ---------- 6. UI STATE ----------
+    let ui = {
+      authMode: 'login', // 'login' | 'register'
+      authRole: 'student',
+      page: 'dashboard',
+      sidebarCollapsed: false,
+      mobileNavOpen: false,
+      notifPopoverOpen: false,
+      globalSearch: '',
+      activeClassroomId: null,
+      classroomTab: 'stream',
+      calendarMode: 'month', // 'month' | 'week' | 'day'
+      calendarScope: 'classroom', // 'classroom' | 'personal'
+      calendarDate: new Date(),
+      assignmentFilter: 'all',
+      notifFilter: 'all',
+      todoFilter: 'all',
+      themeCatFilter: 'All',
+      timerSeconds: 25 * 60,
+      timerRunning: false,
+      timerInterval: null
+    };
+
+    const currentUser = () => state.users.find(u => u.id === state.currentUserId) || null;
+    const userById = (id) => state.users.find(u => u.id === id);
+    const classroomById = (id) => state.classrooms.find(c => c.id === id);
+    const isTeacher = () => currentUser()?.role === 'teacher';
+    const isClassOwner = (c) => c && currentUser() && c.ownerId === currentUser().id && isTeacher();
+
+    function getUserClassrooms() {
+      const u = currentUser();
+      if (!u) return [];
+      if (u.role === 'teacher') return state.classrooms.filter(c => c.ownerId === u.id);
+      const ids = state.memberships.filter(m => m.userId === u.id && m.status === 'approved').map(m => m.classroomId);
+      return state.classrooms.filter(c => ids.includes(c.id));
+    }
+
+    function applyPersonalTheme(themeId) {
+      const t = getPersonalTheme(themeId);
+      const r = document.documentElement.style;
+      r.setProperty('--bg', t.bg);
+      r.setProperty('--surface', t.surface);
+      r.setProperty('--surface-2', t.surface2);
+      r.setProperty('--text', t.text);
+      r.setProperty('--text-muted', t.muted);
+      r.setProperty('--border', t.border);
+      r.setProperty('--accent', t.accent);
+      r.setProperty('--accent-soft', t.soft);
+    }
+
+    function pushNotif(userId, type, title, body) {
+      state.notifications.unshift({ id: uid('nt'), userId, type, title, body, read: false, createdAt: todayStr(0) });
+      saveState();
+    }
+
+    // ---------- 7. TOAST & MODAL SYSTEM ----------
+    function toast(msg, type = 'info') {
+      const root = document.getElementById('toast-root');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.innerHTML = `${icon(type === 'success' ? 'check' : type === 'error' ? 'x' : 'bell', 16)}<span>${esc(msg)}</span>`;
+      root.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 3000);
+    }
+
+    function openModal(html, large = false) {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal ${large ? 'modal-lg' : ''}">${html}</div></div>`;
+    }
+    function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
+    function confirmAction(title, message, onConfirmLabel, callback) {
+      openModal(`
+        <h3 class="text-lg font-bold mb-2">${esc(title)}</h3>
+        <p class="text-muted text-sm mb-5">${esc(message)}</p>
+        <div class="flex justify-center gap-3" style="justify-content:flex-end;">
+          <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-danger" id="confirm-yes-btn">${esc(onConfirmLabel)}</button>
+        </div>
+      `);
+      document.getElementById('confirm-yes-btn').onclick = () => { closeModal(); callback(); };
+    }
+
+    // ---------- 8. AUTH SCREEN ----------
+    function renderAuth() {
+      const isReg = ui.authMode === 'register';
+      return `
+        <div class="auth-screen">
+          <div class="auth-card">
+            <div class="auth-hero">
+              <div>
+                <div class="flex items-center gap-3 mb-5">
+                  <div class="brand-logo" style="background:rgba(255,255,255,0.2);backdrop-filter:blur(6px);">L</div>
+                  <div>
+                    <div class="font-bold text-xl" style="letter-spacing:-0.02em;">LuminaLearn</div>
+                    <div class="text-xs" style="opacity:0.8;">Next-Generation Learning Platform</div>
+                  </div>
+                </div>
+                <h1 class="text-2xl font-bold mb-3" style="line-height:1.25;">Modern classrooms, private workspaces, and effortless organization.</h1>
+                <p class="text-sm" style="opacity:0.88;line-height:1.6;">
+                  Built for students and teachers who want Google Classroom simplicity paired with Notion-level workspace clarity and 65+ customizable themes.
+                </p>
+              </div>
+              <div class="mt-5">
+                <div class="text-xs font-semibold mb-2" style="opacity:0.85;text-transform:uppercase;letter-spacing:0.06em;">Quick One-Click Demo Access</div>
+                <div class="flex gap-2 flex-wrap">
+                  <button class="btn btn-sm" style="background:#fff;color:#312e81;" onclick="quickDemo('student')">${icon('user',15)} Demo Student</button>
+                  <button class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.35);" onclick="quickDemo('teacher')">${icon('shield',15)} Demo Teacher</button>
+                </div>
+                <div class="text-xs mt-4" style="opacity:0.75;">
+                  Prototype notice: Data is stored locally in your browser (localStorage). Production deployments require a secure backend & database.
+                </div>
+              </div>
+            </div>
+            <div class="auth-form-wrap">
+              <div class="auth-tabs">
+                <button class="auth-tab ${!isReg ? 'active' : ''}" onclick="ui.authMode='login';render()">Sign In</button>
+                <button class="auth-tab ${isReg ? 'active' : ''}" onclick="ui.authMode='register';render()">Create Account</button>
+              </div>
+              <form onsubmit="handleAuthSubmit(event)">
+                ${isReg ? `
+                  <div class="field">
+                    <label>Account Type</label>
+                    <div class="role-picker">
+                      <button type="button" class="role-option ${ui.authRole==='student'?'active':''}" onclick="ui.authRole='student';render()">
+                        <div class="font-semibold text-sm">Student</div>
+                        <div class="text-xs text-muted">Join classes & private workspace</div>
+                      </button>
+                      <button type="button" class="role-option ${ui.authRole==='teacher'?'active':''}" onclick="ui.authRole='teacher';render()">
+                        <div class="font-semibold text-sm">Teacher</div>
+                        <div class="text-xs text-muted">Create & manage classrooms</div>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Full Name</label>
+                    <input class="input" name="name" placeholder="e.g. Jordan Taylor" required />
+                  </div>
+                ` : ''}
+                <div class="field">
+                  <label>Email Address</label>
+                  <input class="input" type="email" name="email" placeholder="you@school.edu" required />
+                </div>
+                <div class="field">
+                  <label>Password</label>
+                  <input class="input" type="password" name="password" placeholder="Enter password" required minlength="4" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-full mt-2">${isReg ? 'Create Account' : 'Sign In to LuminaLearn'}</button>
+              </form>
+              ${!isReg ? `
+                <div class="mt-4 text-xs text-muted" style="line-height:1.5;">
+                  <strong>Demo credentials:</strong><br/>
+                  Student: <code>student@lumina.edu</code> / <code>demo123</code><br/>
+                  Teacher: <code>teacher@lumina.edu</code> / <code>demo123</code>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function quickDemo(role) {
+      const user = state.users.find(u => u.role === role);
+      if (!user) return;
+      state.currentUserId = user.id;
+      ui.page = 'dashboard';
+      ui.activeClassroomId = null;
+      saveState();
+      applyPersonalTheme(user.personalTheme);
+      toast(`Signed in as ${user.name} (${role})`, 'success');
+      render();
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = fd.get('email').trim().toLowerCase();
+      const password = fd.get('password');
+      if (ui.authMode === 'login') {
+        const u = state.users.find(x => x.email.toLowerCase() === email && x.password === password);
+        if (!u) return toast('Invalid email or password.', 'error');
+        state.currentUserId = u.id;
+        ui.page = 'dashboard';
+        saveState();
+        applyPersonalTheme(u.personalTheme);
+        toast(`Welcome back, ${u.name}!`, 'success');
+        render();
+      } else {
+        if (state.users.some(x => x.email.toLowerCase() === email)) {
+          return toast('An account with this email already exists.', 'error');
+        }
+        const name = fd.get('name').trim();
+        const colors = ['#4f46e5', '#0ea5e9', '#10b981', '#e11d48', '#d97706', '#7c3aed'];
+        const newUser = {
+          id: uid('u'), role: ui.authRole, name, email, password,
+          bio: ui.authRole === 'teacher' ? 'Educator on LuminaLearn.' : 'Student on LuminaLearn.',
+          avatarUrl: '', color: colors[Math.floor(Math.random() * colors.length)],
+          personalTheme: 'material-indigo', notificationsEnabled: true, emailDigest: false
+        };
+        state.users.push(newUser);
+        state.currentUserId = newUser.id;
+        ui.page = 'dashboard';
+        saveState();
+        applyPersonalTheme(newUser.personalTheme);
+        toast(`Account created! Welcome, ${name}.`, 'success');
+        render();
+      }
+    }
+
+    function logout() {
+      state.currentUserId = null;
+      ui.activeClassroomId = null;
+      ui.notifPopoverOpen = false;
+      saveState();
+      applyPersonalTheme('material-indigo');
+      render();
+    }
+
+    // ---------- 9. SHELL & NAVIGATION ----------
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Dashboard', icon: 'home', section: 'Main' },
+      { id: 'classrooms', label: 'My Classrooms', icon: 'classes' },
+      { id: 'assignments', label: 'Assignments', icon: 'tasks' },
+      { id: 'calendar', label: 'Calendar', icon: 'calendar' },
+      { id: 'meetings', label: 'Meetings', icon: 'video' },
+      { id: 'announcements', label: 'Announcements', icon: 'megaphone' },
+      { id: 'workspace', label: 'Personal Workspace', icon: 'workspace', section: 'Private' },
+      { id: 'notifications', label: 'Notifications', icon: 'bell', badge: true, section: 'Account' },
+      { id: 'settings', label: 'Settings', icon: 'settings' },
+      { id: 'profile', label: 'Account / Profile', icon: 'user' }
+    ];
+
+    function renderAvatar(user, cls = '') {
+      if (!user) return `<div class="avatar ${cls}">?</div>`;
+      if (user.avatarUrl) return `<div class="avatar ${cls}"><img src="${user.avatarUrl}" alt="${esc(user.name)}" /></div>`;
+      return `<div class="avatar ${cls}" style="background:${user.color || 'var(--accent)'};">${initials(user.name)}</div>`;
+    }
+
+    function renderShell(mainContent) {
+      const u = currentUser();
+      const unread = state.notifications.filter(n => n.userId === u.id && !n.read).length;
+      const pTheme = getPersonalTheme(u.personalTheme);
+      const recentNotifs = state.notifications.filter(n => n.userId === u.id).slice(0, 5);
+
+      return `
+        <div class="app-shell">
+          <div class="mobile-overlay ${ui.mobileNavOpen ? 'open' : ''}" onclick="ui.mobileNavOpen=false;render()"></div>
+          <aside class="sidebar ${ui.sidebarCollapsed ? 'collapsed' : ''} ${ui.mobileNavOpen ? 'open' : ''}">
+            <div class="sidebar-brand">
+              <div class="brand-logo">L</div>
+              <div class="hide-collapsed" style="min-width:0;">
+                <div class="font-bold truncate">LuminaLearn</div>
+                <div class="text-xs text-muted truncate">${u.role === 'teacher' ? 'Educator Suite' : 'Student Portal'}</div>
+              </div>
+            </div>
+            <nav class="sidebar-nav">
+              ${NAV_ITEMS.map(item => `
+                ${item.section ? `<div class="nav-section-label hide-collapsed">${item.section}</div>` : ''}
+                <button class="nav-item ${ui.page === item.id && !ui.activeClassroomId ? 'active' : ''}" onclick="navigate('${item.id}')">
+                  ${icon(item.icon, 18)}
+                  <span class="hide-collapsed truncate">${item.label}</span>
+                  ${item.badge && unread > 0 ? `<span class="nav-badge">${unread}</span>` : ''}
+                </button>
+              `).join('')}
+            </nav>
+            <div class="sidebar-footer">
+              <button class="nav-item" onclick="ui.sidebarCollapsed=!ui.sidebarCollapsed;render()" title="Collapse sidebar">
+                ${icon(ui.sidebarCollapsed ? 'chevronRight' : 'chevronLeft', 18)}
+                <span class="hide-collapsed">Collapse Menu</span>
+              </button>
+              <button class="nav-item" onclick="logout()" style="color:var(--danger);">
+                ${icon('logout', 18)}
+                <span class="hide-collapsed">Log Out</span>
+              </button>
+            </div>
+          </aside>
+
+          <div class="main-area">
+            <header class="topbar">
+              <div class="flex items-center gap-3 flex-1" style="min-width:0;">
+                <button class="btn-icon btn-ghost hamburger" onclick="ui.mobileNavOpen=!ui.mobileNavOpen;render()">${icon('menu', 20)}</button>
+                <div class="search-box">
+                  ${icon('search', 16)}
+                  <input placeholder="Search classes, assignments, notes..." value="${esc(ui.globalSearch)}" oninput="ui.globalSearch=this.value;render()" />
+                </div>
+              </div>
+              <div class="flex items-center gap-2" style="position:relative;">
+                <button class="btn btn-secondary btn-sm hidden-xs" onclick="navigate('settings')" title="Current Personal Theme">
+                  ${icon('palette', 15)} <span class="hide-collapsed">${esc(pTheme.name)}</span>
+                </button>
+                <span class="badge ${u.role === 'teacher' ? 'badge-accent' : 'badge-info'}">${u.role === 'teacher' ? 'Teacher' : 'Student'}</span>
+                <button class="btn-icon btn-ghost" style="position:relative;" onclick="ui.notifPopoverOpen=!ui.notifPopoverOpen;render()">
+                  ${icon('bell', 19)}
+                  ${unread > 0 ? `<span style="position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--danger);border:2px solid var(--surface);"></span>` : ''}
+                </button>
+                ${ui.notifPopoverOpen ? `
+                  <div class="popover">
+                    <div class="flex items-center justify-between" style="padding:12px 14px;border-bottom:1px solid var(--border);">
+                      <span class="font-semibold text-sm">Notifications</span>
+                      <button class="text-xs font-semibold" style="color:var(--accent);" onclick="markAllRead()">Mark all read</button>
+                    </div>
+                    <div style="max-height:280px;overflow-y:auto;">
+                      ${recentNotifs.length ? recentNotifs.map(n => `
+                        <div style="padding:11px 14px;border-bottom:1px solid var(--border);background:${n.read?'transparent':'var(--accent-soft)'};cursor:pointer;" onclick="markNotifRead('${n.id}');ui.notifPopoverOpen=false;navigate('notifications')">
+                          <div class="font-semibold text-xs">${esc(n.title)}</div>
+                          <div class="text-xs text-muted mt-1">${esc(n.body)}</div>
+                        </div>
+                      `).join('') : `<div class="text-xs text-muted" style="padding:18px;text-align:center;">No notifications yet.</div>`}
+                    </div>
+                  </div>
+                ` : ''}
+                <button onclick="navigate('profile')" title="Account">${renderAvatar(u)}</button>
+              </div>
+            </header>
+
+            <main class="content">
+              ${mainContent}
+              <footer class="proto-banner">
+                ${icon('shield', 16)}
+                <span><strong>Prototype Mode:</strong> LuminaLearn runs locally using <code>localStorage</code> persistence. For production use, connect a secure backend API, server-side authentication, database, and encrypted file storage.</span>
+              </footer>
+            </main>
+          </div>
+        </div>
+      `;
+    }
+
+    function navigate(page) {
+      ui.page = page;
+      ui.activeClassroomId = null;
+      ui.mobileNavOpen = false;
+      ui.notifPopoverOpen = false;
+      render();
+    }
+
+    // ---------- 10. DASHBOARD ----------
+    function renderDashboard() {
+      const u = currentUser();
+      const myClasses = getUserClassrooms();
+      const myClassIds = myClasses.map(c => c.id);
+      const myAssignments = state.assignments.filter(a => myClassIds.includes(a.classroomId));
+      const myMeetings = state.meetings.filter(m => myClassIds.includes(m.classroomId)).sort((a,b) => a.date.localeCompare(b.date));
+      const myAnnouncements = state.announcements.filter(a => myClassIds.includes(a.classroomId));
+      const myTodos = state.todos.filter(t => t.ownerId === u.id && !t.done);
+      const todayEvents = state.events.filter(e => e.date === todayStr(0) && (e.scope === 'personal' ? e.ownerId === u.id : myClassIds.includes(e.classroomId)));
+
+      if (isTeacher()) {
+        const totalStudents = state.memberships.filter(m => myClassIds.includes(m.classroomId) && m.status === 'approved').length;
+        const pendingRequests = state.memberships.filter(m => myClassIds.includes(m.classroomId) && m.status === 'pending').length;
+        const pendingSubmissions = state.submissions.filter(s => {
+          const a = state.assignments.find(x => x.id === s.assignmentId);
+          return a && myClassIds.includes(a.classroomId) && s.status === 'submitted';
+        }).length;
+
+        return `
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+            <div>
+              <h1 class="text-2xl font-bold">Welcome back, ${esc(u.name)} 👋</h1>
+              <p class="text-sm text-muted mt-1">Here is an overview of your classrooms, submissions, and upcoming schedule.</p>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <button class="btn btn-primary btn-sm" onclick="openCreateClassroomModal()">${icon('plus',15)} Classroom</button>
+              <button class="btn btn-secondary btn-sm" onclick="openCreateAssignmentModal()">${icon('plus',15)} Assignment</button>
+              <button class="btn btn-secondary btn-sm" onclick="openCreateAnnouncementModal()">${icon('plus',15)} Announcement</button>
+              <button class="btn btn-secondary btn-sm" onclick="openCreateMeetingModal()">${icon('plus',15)} Meeting</button>
+              <button class="btn btn-secondary btn-sm" onclick="openCreateEventModal('classroom')">${icon('plus',15)} Event</button>
+            </div>
+          </div>
+
+          <div class="grid-4 mb-5">
+            <div class="card"><div class="text-xs text-muted font-semibold">Created Classrooms</div><div class="text-2xl font-bold mt-2">${myClasses.length}</div></div>
+            <div class="card"><div class="text-xs text-muted font-semibold">Enrolled Students</div><div class="text-2xl font-bold mt-2">${totalStudents}</div></div>
+            <div class="card"><div class="text-xs text-muted font-semibold">Pending Submissions</div><div class="text-2xl font-bold mt-2" style="color:var(--warning);">${pendingSubmissions}</div></div>
+            <div class="card"><div class="text-xs text-muted font-semibold">Join Requests</div><div class="text-2xl font-bold mt-2" style="color:var(--accent);">${pendingRequests}</div></div>
+          </div>
+
+          <div class="grid-3 mb-5">
+            ${myClasses.map(c => renderClassroomCard(c)).join('')}
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="font-bold">Upcoming Meetings & Deadlines</h2>
+                <button class="btn btn-ghost btn-sm" onclick="navigate('meetings')">View all</button>
+              </div>
+              ${myMeetings.slice(0, 3).map(m => `
+                <div class="flex items-center justify-between gap-3 mb-3" style="padding:10px;border-radius:10px;background:var(--surface-2);">
+                  <div style="min-width:0;">
+                    <div class="font-semibold text-sm truncate">${esc(m.title)}</div>
+                    <div class="text-xs text-muted">${formatDate(m.date)} · ${m.startTime}–${m.endTime}</div>
+                  </div>
+                  <a href="${esc(m.link)}" target="_blank" class="btn btn-primary btn-sm">Open</a>
+                </div>
+              `).join('') || `<div class="text-sm text-muted">No upcoming meetings.</div>`}
+            </div>
+            <div class="card">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="font-bold">Recent Announcements</h2>
+                <button class="btn btn-ghost btn-sm" onclick="navigate('announcements')">View all</button>
+              </div>
+              ${myAnnouncements.slice(0, 3).map(a => `
+                <div class="mb-3" style="padding-bottom:10px;border-bottom:1px solid var(--border);">
+                  <div class="font-semibold text-sm">${esc(a.title)}</div>
+                  <div class="text-xs text-muted mt-1">${esc(a.body.slice(0, 95))}...</div>
+                </div>
+              `).join('') || `<div class="text-sm text-muted">No announcements yet.</div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      // Student Dashboard
+      return `
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl font-bold">Welcome back, ${esc(u.name)} 👋</h1>
+            <p class="text-sm text-muted mt-1">Stay on top of your classes, upcoming assignments, and private study tasks.</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-primary btn-sm" onclick="openJoinClassroomModal()">${icon('plus',15)} Join Classroom</button>
+            <button class="btn btn-secondary btn-sm" onclick="navigate('workspace')">${icon('workspace',15)} Personal Workspace</button>
+          </div>
+        </div>
+
+        <div class="grid-4 mb-5">
+          <div class="card"><div class="text-xs text-muted font-semibold">Joined Classrooms</div><div class="text-2xl font-bold mt-2">${myClasses.length}</div></div>
+          <div class="card"><div class="text-xs text-muted font-semibold">Upcoming Assignments</div><div class="text-2xl font-bold mt-2">${myAssignments.length}</div></div>
+          <div class="card"><div class="text-xs text-muted font-semibold">Today's Events</div><div class="text-2xl font-bold mt-2">${todayEvents.length}</div></div>
+          <div class="card"><div class="text-xs text-muted font-semibold">Open Personal Tasks</div><div class="text-2xl font-bold mt-2" style="color:var(--accent);">${myTodos.length}</div></div>
+        </div>
+
+        <h2 class="font-bold text-lg mb-3">My Classrooms</h2>
+        <div class="grid-3 mb-5">
+          ${myClasses.map(c => renderClassroomCard(c)).join('') || `<div class="empty-state">You haven't joined any classrooms yet.</div>`}
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold">Upcoming Assignments</h2>
+              <button class="btn btn-ghost btn-sm" onclick="navigate('assignments')">View all</button>
+            </div>
+            ${myAssignments.slice(0, 4).map(a => {
+              const cls = classroomById(a.classroomId);
+              const sub = state.submissions.find(s => s.assignmentId === a.id && s.studentId === u.id);
+              const status = getAssignmentStatus(a, sub);
+              return `
+                <div class="flex items-center justify-between gap-3 mb-3" style="padding:10px;border-radius:10px;background:var(--surface-2);">
+                  <div style="min-width:0;">
+                    <div class="font-semibold text-sm truncate">${esc(a.title)}</div>
+                    <div class="text-xs text-muted">${esc(cls?.name || '')} · Due ${formatDate(a.dueDate)}</div>
+                  </div>
+                  ${renderStatusBadge(status)}
+                </div>
+              `;
+            }).join('') || `<div class="text-sm text-muted">No assignments due!</div>`}
+          </div>
+
+          <div class="card">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold">Personal To-Do Snapshot</h2>
+              <span class="badge badge-neutral">${icon('lock',11)} Private</span>
+            </div>
+            ${myTodos.slice(0, 4).map(t => `
+              <div class="flex items-center justify-between gap-2 mb-2" style="padding:9px 10px;border-radius:10px;background:var(--surface-2);">
+                <label class="flex items-center gap-2 text-sm" style="cursor:pointer;">
+                  <input type="checkbox" ${t.done?'checked':''} onchange="toggleTodo('${t.id}')" />
+                  <span style="${t.done?'text-decoration:line-through;opacity:0.6;':''}">${esc(t.title)}</span>
+                </label>
+                <span class="badge ${t.priority==='High'?'badge-danger':t.priority==='Medium'?'badge-warning':'badge-neutral'}">${t.priority}</span>
+              </div>
+            `).join('') || `<div class="text-sm text-muted">All caught up on personal tasks!</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- 11. CLASSROOMS ----------
+    function renderClassroomCard(c) {
+      const th = getClassroomTheme(c.themeId);
+      const count = state.memberships.filter(m => m.classroomId === c.id && m.status === 'approved').length;
+      const teacher = userById(c.ownerId);
+      return `
+        <div class="card card-hover" style="padding:0;overflow:hidden;cursor:pointer;" onclick="openClassroom('${c.id}')">
+          <div class="class-card-banner" style="background:${th.banner};">
+            <div class="flex items-center justify-between gap-2">
+              <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">${esc(c.subject)}</span>
+              <span class="text-xs font-semibold" style="opacity:0.9;">${esc(c.code)}</span>
+            </div>
+            <div class="font-bold text-lg truncate">${esc(c.name)}</div>
+          </div>
+          <div style="padding:14px 16px;">
+            <p class="text-xs text-muted mb-3" style="line-height:1.45;">${esc(c.description)}</p>
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span class="flex items-center gap-1">${icon('user',13)} ${esc(teacher?.name || '')}</span>
+              <span class="flex items-center gap-1">${icon('users',13)} ${count} students</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderClassroomsList() {
+      const q = ui.globalSearch.toLowerCase();
+      const myClasses = getUserClassrooms().filter(c => c.name.toLowerCase().includes(q) || c.subject.toLowerCase().includes(q));
+      return `
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl font-bold">My Classrooms</h1>
+            <p class="text-sm text-muted mt-1">${isTeacher() ? 'Create, customize, and administer your classrooms.' : 'Access your enrolled classrooms or join a new one.'}</p>
+          </div>
+          <div class="flex gap-2">
+            ${isTeacher()
+              ? `<button class="btn btn-primary" onclick="openCreateClassroomModal()">${icon('plus',16)} Create Classroom</button>`
+              : `<button class="btn btn-primary" onclick="openJoinClassroomModal()">${icon('plus',16)} Join Classroom</button>`}
+          </div>
+        </div>
+        <div class="grid-3">
+          ${myClasses.map(c => renderClassroomCard(c)).join('') || `<div class="empty-state">No classrooms found.</div>`}
+        </div>
+      `;
+    }
+
+    function openClassroom(id, tab = 'stream') {
+      ui.activeClassroomId = id;
+      ui.classroomTab = tab;
+      ui.page = 'classrooms';
+      render();
+    }
+
+    function renderClassroomDetail() {
+      const c = classroomById(ui.activeClassroomId);
+      if (!c) return renderClassroomsList();
+      const owner = isClassOwner(c);
+      const th = getClassroomTheme(c.themeId);
+      const tabs = [
+        { id: 'stream', label: 'Stream' },
+        { id: 'announcements', label: 'Announcements' },
+        { id: 'assignments', label: 'Assignments' },
+        { id: 'meetings', label: 'Meetings' },
+        { id: 'members', label: 'Members' }
+      ];
+      if (owner) tabs.push({ id: 'settings', label: 'Settings & Themes' });
+
+      const cAssignments = state.assignments.filter(a => a.classroomId === c.id);
+      const cAnnouncements = state.announcements.filter(a => a.classroomId === c.id).sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0));
+      const cMeetings = state.meetings.filter(m => m.classroomId === c.id);
+      const cMembers = state.memberships.filter(m => m.classroomId === c.id);
+
+      let body = '';
+      if (ui.classroomTab === 'stream' || ui.classroomTab === 'announcements') {
+        body = `
+          ${owner ? `<div class="mb-4"><button class="btn btn-primary btn-sm" onclick="openCreateAnnouncementModal('${c.id}')">${icon('plus',15)} Post Announcement</button></div>` : ''}
+          ${cAnnouncements.map(a => renderAnnouncementCard(a, owner)).join('') || `<div class="empty-state">No announcements posted yet.</div>`}
+        `;
+      } else if (ui.classroomTab === 'assignments') {
+        body = `
+          ${owner ? `<div class="mb-4"><button class="btn btn-primary btn-sm" onclick="openCreateAssignmentModal('${c.id}')">${icon('plus',15)} New Assignment</button></div>` : ''}
+          <div class="flex flex-col gap-3">
+            ${cAssignments.map(a => renderAssignmentRow(a)).join('') || `<div class="empty-state">No assignments in this classroom yet.</div>`}
+          </div>
+        `;
+      } else if (ui.classroomTab === 'meetings') {
+        body = `
+          ${owner ? `<div class="mb-4"><button class="btn btn-primary btn-sm" onclick="openCreateMeetingModal('${c.id}')">${icon('plus',15)} Schedule Meeting</button></div>` : ''}
+          <div class="grid-2">
+            ${cMeetings.map(m => renderMeetingCard(m, owner)).join('') || `<div class="empty-state">No meetings scheduled.</div>`}
+          </div>
+        `;
+      } else if (ui.classroomTab === 'members') {
+        const pending = cMembers.filter(m => m.status === 'pending');
+        const approved = cMembers.filter(m => m.status === 'approved');
+        body = `
+          ${owner && pending.length ? `
+            <div class="card mb-4">
+              <h3 class="font-bold mb-3">Pending Join Requests (${pending.length})</h3>
+              ${pending.map(m => {
+                const usr = userById(m.userId);
+                return `
+                  <div class="flex items-center justify-between gap-2 mb-2" style="padding:10px;border-radius:10px;background:var(--surface-2);">
+                    <div class="flex items-center gap-2">${renderAvatar(usr,'avatar-sm')}<span class="font-semibold text-sm">${esc(usr?.name)}</span><span class="text-xs text-muted">${esc(usr?.email)}</span></div>
+                    <div class="flex gap-2">
+                      <button class="btn btn-success btn-sm" onclick="handleJoinDecision('${m.id}','approved')">Approve</button>
+                      <button class="btn btn-danger btn-sm" onclick="handleJoinDecision('${m.id}','rejected')">Reject</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+          <div class="card">
+            <h3 class="font-bold mb-3">Enrolled Students (${approved.length})</h3>
+            ${approved.map(m => {
+              const usr = userById(m.userId);
+              return `
+                <div class="flex items-center justify-between gap-2 mb-2" style="padding:10px;border-radius:10px;background:var(--surface-2);">
+                  <div class="flex items-center gap-2">${renderAvatar(usr,'avatar-sm')}<div><div class="font-semibold text-sm">${esc(usr?.name)}</div><div class="text-xs text-muted">Joined ${formatDate(m.joinedAt)}</div></div></div>
+                  ${owner ? `<button class="btn btn-danger btn-sm" onclick="removeMember('${m.id}')">Remove</button>` : ''}
+                </div>
+              `;
+            }).join('') || `<div class="text-sm text-muted">No students enrolled yet.</div>`}
+          </div>
+        `;
+      } else if (ui.classroomTab === 'settings' && owner) {
+        const cats = ['All', ...new Set(CLASSROOM_THEMES.map(t => t.cat))];
+        const filteredThemes = ui.themeCatFilter === 'All' ? CLASSROOM_THEMES : CLASSROOM_THEMES.filter(t => t.cat === ui.themeCatFilter);
+        body = `
+          <div class="grid-2 mb-5">
+            <div class="card">
+              <h3 class="font-bold mb-3">Classroom Joining & Codes</h3>
+              <div class="field">
+                <label>Class Code</label>
+                <div class="flex gap-2">
+                  <input class="input" id="edit-class-code" value="${esc(c.code)}" />
+                  <button class="btn btn-secondary btn-sm" onclick="saveClassCode('${c.id}')">Save</button>
+                  <button class="btn btn-secondary btn-sm" onclick="regenClassCode('${c.id}')">Regenerate</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Invitation Link</label>
+                <div class="flex gap-2">
+                  <input class="input" readonly value="luminalearn://join/${esc(c.inviteToken)}" />
+                  <button class="btn btn-secondary btn-sm" onclick="copyText('luminalearn://join/${esc(c.inviteToken)}','Invite link copied!')">${icon('copy',14)}</button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2 mt-3 text-sm">
+                <label class="flex items-center gap-2"><input type="checkbox" ${c.joinEnabled?'checked':''} onchange="toggleClassFlag('${c.id}','joinEnabled',this.checked)"/> Allow students to join</label>
+                <label class="flex items-center gap-2"><input type="checkbox" ${c.requireApproval?'checked':''} onchange="toggleClassFlag('${c.id}','requireApproval',this.checked)"/> Require teacher approval</label>
+                <label class="flex items-center gap-2"><input type="checkbox" ${c.inviteActive?'checked':''} onchange="toggleClassFlag('${c.id}','inviteActive',this.checked)"/> Invitation link active</label>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="font-bold mb-3">Classroom Details</h3>
+              <form onsubmit="updateClassDetails(event,'${c.id}')">
+                <div class="field"><label>Name</label><input class="input" name="name" value="${esc(c.name)}" required/></div>
+                <div class="field"><label>Subject</label><input class="input" name="subject" value="${esc(c.subject)}" required/></div>
+                <div class="field"><label>Description</label><textarea class="textarea" name="description">${esc(c.description)}</textarea></div>
+                <button class="btn btn-primary btn-sm" type="submit">Save Changes</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <div>
+                <h3 class="font-bold">Classroom Themes (${CLASSROOM_THEMES.length} Presets)</h3>
+                <p class="text-xs text-muted">Students automatically see the official theme you select here.</p>
+              </div>
+              <div class="flex gap-1 flex-wrap">
+                ${cats.map(cat => `<button class="btn btn-sm ${ui.themeCatFilter===cat?'btn-primary':'btn-secondary'}" onclick="ui.themeCatFilter='${cat}';render()">${cat}</button>`).join('')}
+              </div>
+            </div>
+            <div class="theme-grid">
+              ${filteredThemes.map(t => `
+                <button class="theme-swatch ${c.themeId===t.id?'active':''}" onclick="applyClassroomTheme('${c.id}','${t.id}')">
+                  <div class="theme-preview" style="background:${t.banner};">
+                    <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">${t.cat}</span>
+                  </div>
+                  <div class="theme-meta">
+                    <div class="font-semibold text-xs truncate">${t.name}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="classroom-scope" style="--accent:${th.accent};--accent-soft:${th.soft};">
+          <button class="btn btn-ghost btn-sm mb-3" onclick="navigate('classrooms')">${icon('chevronLeft',16)} Back to My Classrooms</button>
+          <div class="classroom-banner mb-4" style="background:${th.banner};">
+            <div class="flex items-center justify-between flex-wrap gap-2" style="z-index:1;">
+              <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">${esc(c.subject)} · Theme: ${esc(th.name)}</span>
+              <div class="flex gap-2">
+                <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" onclick="copyText('${esc(c.code)}','Class code copied!')">${icon('copy',14)} Code: ${esc(c.code)}</button>
+                ${owner ? `<button class="btn btn-sm" style="background:#fff;color:#0f172a;" onclick="ui.classroomTab='settings';render()">${icon('palette',14)} Customize Theme</button>` : ''}
+              </div>
+            </div>
+            <div style="z-index:1;">
+              <h1 class="text-2xl font-bold">${esc(c.name)}</h1>
+              <p class="text-sm mt-1" style="opacity:0.9;max-width:680px;">${esc(c.description)}</p>
+            </div>
+          </div>
+          <div class="tabs">
+            ${tabs.map(t => `<button class="tab-btn ${ui.classroomTab===t.id?'active':''}" onclick="ui.classroomTab='${t.id}';render()">${t.label}</button>`).join('')}
+          </div>
+          ${body}
+        </div>
+      `;
+    }
+
+    // ---------- 12. ASSIGNMENTS ----------
+    function getAssignmentStatus(a, sub) {
+      if (sub?.status === 'graded') return 'Graded';
+      if (sub?.status === 'submitted') return 'Submitted';
+      if (new Date(a.dueDate + 'T23:59:59') < new Date()) return 'Late';
+      return 'Assigned';
+    }
+    function renderStatusBadge(status) {
+      const map = { Graded: 'badge-success', Submitted: 'badge-info', Late: 'badge-danger', Assigned: 'badge-warning' };
+      return `<span class="badge ${map[status] || 'badge-neutral'}">${status}</span>`;
+    }
+
+    function renderAssignmentRow(a) {
+      const u = currentUser();
+      const cls = classroomById(a.classroomId);
+      const owner = isClassOwner(cls);
+      const sub = state.submissions.find(s => s.assignmentId === a.id && s.studentId === u.id);
+      const status = owner ? `${state.submissions.filter(s => s.assignmentId === a.id).length} submitted` : getAssignmentStatus(a, sub);
+      return `
+        <div class="card flex items-center justify-between flex-wrap gap-3">
+          <div style="min-width:220px;flex:1;">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold">${esc(a.title)}</span>
+              <span class="badge badge-neutral">${esc(cls?.name || '')}</span>
+              ${owner ? `<span class="badge badge-accent">${status}</span>` : renderStatusBadge(status)}
+            </div>
+            <p class="text-xs text-muted mt-1">${esc(a.description)}</p>
+            <div class="text-xs text-muted mt-2 flex gap-3 flex-wrap">
+              <span>Due: <strong>${formatDate(a.dueDate)}</strong></span>
+              <span>Points: <strong>${a.points}</strong></span>
+              ${a.attachment ? `<span class="flex items-center gap-1">${icon('file',12)} ${esc(a.attachment)}</span>` : ''}
+            </div>
+          </div>
+          <div class="flex gap-2">
+            ${owner
+              ? `<button class="btn btn-primary btn-sm" onclick="openReviewSubmissionsModal('${a.id}')">Review Submissions</button>
+                 <button class="btn btn-danger btn-sm" onclick="deleteAssignment('${a.id}')">${icon('trash',14)}</button>`
+              : `<button class="btn ${sub?'btn-secondary':'btn-primary'} btn-sm" onclick="openSubmitModal('${a.id}')">${sub ? 'View Submission' : 'Submit Work'}</button>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAssignmentsPage() {
+      const ids = getUserClassrooms().map(c => c.id);
+      let list = state.assignments.filter(a => ids.includes(a.classroomId));
+      if (!isTeacher() && ui.assignmentFilter !== 'all') {
+        list = list.filter(a => getAssignmentStatus(a, state.submissions.find(s => s.assignmentId === a.id && s.studentId === currentUser().id)).toLowerCase() === ui.assignmentFilter);
+      }
+      return `
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl font-bold">Assignments</h1>
+            <p class="text-sm text-muted mt-1">${isTeacher() ? 'Create homework, review submissions, and provide grades.' : 'Track your coursework, deadlines, and teacher feedback.'}</p>
+          </div>
+          ${isTeacher() ? `<button class="btn btn-primary btn-sm" onclick="openCreateAssignmentModal()">${icon('plus',15)} Create Assignment</button>` : `
+            <div class="flex gap-1 flex-wrap">
+              ${['all','assigned','submitted','late','graded'].map(f => `<button class="btn btn-sm ${ui.assignmentFilter===f?'btn-primary':'btn-secondary'}" onclick="ui.assignmentFilter='${f}';render()">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}
+            </div>
+          `}
+        </div>
+        <div class="flex flex-col gap-3">
+          ${list.map(a => renderAssignmentRow(a)).join('') || `<div class="empty-state">No assignments match this filter.</div>`}
+        </div>
+      `;
+    }
+
+    // ---------- 13. ANNOUNCEMENTS ----------
+    function renderAnnouncementCard(a, canManage) {
+      const author = userById(a.authorId);
+      const cls = classroomById(a.classroomId);
+      const comments = state.comments.filter(cm => cm.announcementId === a.id);
+      return `
+        <div class="card mb-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              ${renderAvatar(author)}
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold">${esc(a.title)}</span>
+                  ${a.pinned ? `<span class="badge badge-warning">${icon('pin',11)} Pinned</span>` : ''}
+                  <span class="badge badge-neutral">${esc(cls?.name || '')}</span>
+                </div>
+                <div class="text-xs text-muted">${esc(author?.name || '')} · ${formatDate(a.createdAt)}</div>
+              </div>
+            </div>
+            ${canManage ? `
+              <div class="flex gap-1">
+                <button class="btn btn-ghost btn-sm" onclick="togglePinAnnouncement('${a.id}')" title="Pin/Unpin">${icon('pin',15)}</button>
+                <button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="deleteAnnouncement('${a.id}')">${icon('trash',15)}</button>
+              </div>
+            ` : ''}
+          </div>
+          <p class="text-sm mt-3" style="line-height:1.55;">${esc(a.body)}</p>
+          ${a.attachment ? `<div class="mt-3"><span class="badge badge-info">${icon('file',12)} ${esc(a.attachment)}</span></div>` : ''}
+          <div class="mt-4" style="padding-top:12px;border-top:1px solid var(--border);">
+            <div class="text-xs font-semibold text-muted mb-2">Comments (${comments.length}) ${!a.allowComments ? '· Disabled by teacher' : ''}</div>
+            ${comments.map(cm => {
+              const cu = userById(cm.authorId);
+              return `<div class="flex gap-2 mb-2 text-xs"><strong>${esc(cu?.name || '')}:</strong><span>${esc(cm.text)}</span></div>`;
+            }).join('')}
+            ${a.allowComments ? `
+              <form class="flex gap-2 mt-2" onsubmit="postComment(event,'${a.id}')">
+                <input class="input" name="text" placeholder="Write a comment..." required style="padding:7px 10px;font-size:0.82rem;" />
+                <button class="btn btn-secondary btn-sm" type="submit">Post</button>
+              </form>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAnnouncementsPage() {
+      const myClasses = getUserClassrooms();
+      const ids = myClasses.map(c => c.id);
+      const list = state.announcements.filter(a => ids.includes(a.classroomId)).sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0));
+      return `
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl font-bold">Announcements</h1>
+            <p class="text-sm text-muted mt-1">Updates and discussions across your classrooms.</p>
+          </div>
+          ${isTeacher() ? `<button class="btn btn-primary btn-sm" onclick="openCreateAnnouncementModal()">${icon('plus',15)} New Announcement</button>` : ''}
+        </div>
+        ${list.map(a => renderAnnouncementCard(a, isClassOwner(classroomById(a.classroomId)))).join('') || `<div class="empty-state">No announcements yet.</div>`}
+      `;
+    }
+
+    // ---------- 14. MEETINGS ----------
+    function renderMeetingCard(m, canManage) {
+      const cls = classroomById(m.classroomId);
+      return `
+        <div class="card">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <span class="badge badge-info mb-2">${esc(cls?.name || '')}</span>
+              <h3 class="font-bold">${esc(m.title)}</h3>
+            </div>
+            ${canManage ? `<button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="deleteMeeting('${m.id}')">${icon('trash',15)}</button>` : ''}
+          </div>
+          <p class="text-xs text-muted mb-3">${esc(m.description)}</p>
+          <div class="text-xs font-semibold flex items-center gap-2 mb-3">${icon('clock',14)} ${formatDate(m.date)} · ${m.startTime}–${m.endTime}</div>
+          <div class="flex gap-2">
+            <a href="${esc(m.link)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${icon('external',14)} Join Meeting</a>
+            <button class="btn btn-secondary btn-sm" onclick="copyText('${esc(m.link)}','Meeting link copied!')">${icon('copy',14)} Copy Link</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMeetingsPage() {
+      const ids = getUserClassrooms().map(c => c.id);
+      const list = state.meetings.filter(m => ids.includes(m.classroomId)).sort((a,b) => a.date.localeCompare(b.date));
+      return `
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl font-bold">Online Meetings</h1>
+            <p class="text-sm text-muted mt-1">Integrated external video links (Google Meet / Microsoft Teams).</p>
+          </div>
+          ${isTeacher() ? `<button class="btn btn-primary btn-sm" onclick="openCreateMeetingModal()">${icon('plus',15)} Schedule Meeting</button>` : ''}
+        </div>
+        <div class="grid-2">${list.map(m => renderMeetingCard(m, isClassOwner(classroomById(m.classroomId)))).join('') || `<div class="empty-state">No upcoming meetings.</div>`}</div>
+      `;
+    }
+
+    // ---------- 15. DUAL CALENDAR ----------
+    function renderCalendarPage() {
+      const u = currentUser();
+      const ids = getUserClassrooms().map(c => c.id);
+      const isPersonal = ui.calendarScope === 'personal';
+      const events = state.events.filter(e =>
+        isPersonal ? (e.scope === 'personal' && e.ownerId === u.id) : (e.scope === 'classroom' && ids.includes(e.classroomId))
+      );
+
+      const d = new Date(ui.calendarDate);
+      const year = d.getFullYear(), month = d.getMonth();
+      const monthLabel = d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevDays = new Date(year, month, 0).getDate();
+
+      let cells = [];
+      for (let i = firstDay - 1; i >= 0; i--) {
+        cells.push({ day: prevDays - i, other: true, date: new Date(year, month - 1, prevDays - i).toISOString().slice(0, 10) });
+      }
+      for (let i = 1; i <= daysInMonth; i++) {
+        cells.push({ day: i, other: false, date: new Date(year, month, i).toISOString().slice(0, 10) });
+      }
+      while (cells.length % 7 !== 0) {
+        const nextIdx = cells.length - (firstDay + daysInMonth) + 1;
+        cells.push({ day: nextIdx, other: true, date: new Date(year, month + 1, nextIdx).toISOString().slice(0, 10) });
+      }
+
+      const canAdd = isPersonal || isTeacher();
+      return `
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+          <div>
+            <h1 class="text-2xl font-bold">Calendar</h1>
+            <p class="text-sm text-muted mt-1">Switch between Classroom Events and your Private Personal Calendar.</p>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            ${canAdd ? `<button class="btn btn-primary btn-sm" onclick="openCreateEventModal('${ui.calendarScope}')">${icon('plus',15)} Add ${isPersonal?'Personal':'Classroom'} Event</button>` : `<span class="badge badge-neutral">Read-Only for Students</span>`}
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+          <div class="flex gap-2">
+            <button class="btn btn-sm ${ui.calendarScope==='classroom'?'btn-primary':'btn-secondary'}" onclick="ui.calendarScope='classroom';render()">Classroom Calendar</button>
+            <button class="btn btn-sm ${ui.calendarScope==='personal'?'btn-primary':'btn-secondary'}" onclick="ui.calendarScope='personal';render()">${icon('lock',13)} Personal Calendar</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="btn btn-secondary btn-sm" onclick="shiftCalendar(-1)">${icon('chevronLeft',15)}</button>
+            <span class="font-bold text-sm" style="min-width:130px;text-align:center;">${monthLabel}</span>
+            <button class="btn btn-secondary btn-sm" onclick="shiftCalendar(1)">${icon('chevronRight',15)}</button>
+            <button class="btn btn-ghost btn-sm" onclick="ui.calendarDate=new Date();render()">Today</button>
+          </div>
+        </div>
+
+        <div class="cal-grid">
+          ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w => `<div class="cal-head">${w}</div>`).join('')}
+          ${cells.map(cell => {
+            const evs = events.filter(e => e.date === cell.date);
+            return `
+              <div class="cal-cell ${cell.other?'other-month':''} ${cell.date===todayStr(0)?'today':''}">
+                <span class="cal-day">${cell.day}</span>
+                ${evs.map(e => {
+                  const col = EVENT_COLORS[e.category] || EVENT_COLORS.Personal;
+                  return `<button class="event-chip" style="background:${col.bg};color:${col.color};" onclick="openEventDetail('${e.id}')">${esc(e.title)}</button>`;
+                }).join('')}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+    function shiftCalendar(dir) {
+      ui.calendarDate = new Date(ui.calendarDate.getFullYear(), ui.calendarDate.getMonth() + dir, 1);
+      render();
+    }
+
+    // ---------- 16. PERSONAL WORKSPACE (STRICTLY PRIVATE) ----------
+    function renderWorkspacePage() {
+      const u = currentUser();
+      const myNotes = state.notes.filter(n => n.ownerId === u.id).sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0));
+      let myTodos = state.todos.filter(t => t.ownerId === u.id);
+      if (ui.todoFilter === 'open') myTodos = myTodos.filter(t => !t.done);
+      if (ui.todoFilter === 'done') myTodos = myTodos.filter(t => t.done);
+      const myReminders = state.reminders.filter(r => r.ownerId === u.id);
+      const mins = String(Math.floor(ui.timerSeconds / 60)).padStart(2, '0');
+      const secs = String(ui.timerSeconds % 60).padStart(2, '0');
+
+      return `
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-2xl font-bold">Personal Workspace</h1>
+              <span class="badge badge-success">${icon('lock',12)} Strictly Private</span>
+            </div>
+            <p class="text-sm text-muted mt-1">Only visible to your account. Teachers and classmates cannot access this area.</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-primary btn-sm" onclick="openCreateNoteModal()">${icon('plus',15)} New Note</button>
+            <button class="btn btn-secondary btn-sm" onclick="navigate('settings')">${icon('palette',15)} Workspace Themes (26)</button>
+          </div>
+        </div>
+
+        <div class="grid-3 mb-5">
+          <div class="card">
+            <h3 class="font-bold mb-2 flex items-center gap-2">${icon('clock',17)} Focus Study Timer</h3>
+            <div class="timer-display mt-2 mb-3">${mins}:${secs}</div>
+            <div class="flex gap-2">
+              <button class="btn btn-primary btn-sm" onclick="toggleTimer()">${ui.timerRunning ? 'Pause' : 'Start Focus'}</button>
+              <button class="btn btn-secondary btn-sm" onclick="resetTimer()">Reset 25:00</button>
+            </div>
+          </div>
+
+          <div class="card" style="grid-column: span 2;">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <h3 class="font-bold">Personal To-Do List</h3>
+              <div class="flex gap-1">
+                ${['all','open','done'].map(f => `<button class="btn btn-sm ${ui.todoFilter===f?'btn-primary':'btn-secondary'}" onclick="ui.todoFilter='${f}';render()">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}
+              </div>
+            </div>
+            <form class="flex gap-2 mb-3" onsubmit="addTodo(event)">
+              <input class="input" name="title" placeholder="Add a private task..." required style="padding:8px 10px;" />
+              <select class="select" name="priority" style="width:120px;padding:8px;">
+                <option>Medium</option><option>High</option><option>Low</option>
+              </select>
+              <button class="btn btn-primary btn-sm" type="submit">Add</button>
+            </form>
+            <div class="flex flex-col gap-2">
+              ${myTodos.map(t => `
+                <div class="flex items-center justify-between gap-2" style="padding:8px 10px;border-radius:10px;background:var(--surface-2);">
+                  <label class="flex items-center gap-2 text-sm" style="cursor:pointer;">
+                    <input type="checkbox" ${t.done?'checked':''} onchange="toggleTodo('${t.id}')" />
+                    <span style="${t.done?'text-decoration:line-through;opacity:0.6;':''}">${esc(t.title)}</span>
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <span class="badge ${t.priority==='High'?'badge-danger':t.priority==='Medium'?'badge-warning':'badge-neutral'}">${t.priority}</span>
+                    <button class="btn btn-ghost btn-sm" onclick="deleteTodo('${t.id}')">${icon('trash',14)}</button>
+                  </div>
+                </div>
+              `).join('') || `<div class="text-xs text-muted">No tasks in this view.</div>`}
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 class="font-bold text-lg mb-3">Private Notes</h3>
+            <div class="flex flex-col gap-3">
+              ${myNotes.map(n => `
+                <div class="card">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-bold">${esc(n.title)}</span>
+                        ${n.pinned ? `<span class="badge badge-warning">${icon('pin',11)} Pinned</span>` : ''}
+                        <span class="badge badge-accent">${esc(n.tag)}</span>
+                      </div>
+                      <div class="text-xs text-muted mt-1">Updated ${formatDate(n.updatedAt)}</div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="deleteNote('${n.id}')">${icon('trash',14)}</button>
+                  </div>
+                  <p class="text-sm mt-2" style="white-space:pre-wrap;line-height:1.5;">${esc(n.content)}</p>
+                </div>
+              `).join('') || `<div class="empty-state">Create your first private note!</div>`}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-lg mb-3">Personal Reminders</h3>
+            <div class="card">
+              <form class="flex gap-2 mb-3 flex-wrap" onsubmit="addReminder(event)">
+                <input class="input flex-1" name="text" placeholder="Add reminder..." required style="min-width:160px;padding:8px 10px;" />
+                <input class="input" type="date" name="date" value="${todayStr(0)}" style="width:140px;padding:8px;" />
+                <button class="btn btn-primary btn-sm" type="submit">Add</button>
+              </form>
+              ${myReminders.map(r => `
+                <div class="flex items-center justify-between gap-2 mb-2" style="padding:9px 10px;border-radius:10px;background:var(--surface-2);">
+                  <div><div class="text-sm font-medium">${esc(r.text)}</div><div class="text-xs text-muted">${formatDate(r.date)} ${r.time||''}</div></div>
+                  <button class="btn btn-ghost btn-sm" onclick="deleteReminder('${r.id}')">${icon('trash',14)}</button>
+                </div>
+              `).join('') || `<div class="text-xs text-muted">No reminders set.</div>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- 17. NOTIFICATIONS, SETTINGS & PROFILE ----------
+    function renderNotificationsPage() {
+      const u = currentUser();
+      let list = state.notifications.filter(n => n.userId === u.id);
+      if (ui.notifFilter === 'unread') list = list.filter(n => !n.read);
+      return `
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <h1 class="text-2xl font-bold">Notifications</h1>
+          <div class="flex gap-2">
+            <button class="btn btn-sm ${ui.notifFilter==='all'?'btn-primary':'btn-secondary'}" onclick="ui.notifFilter='all';render()">All</button>
+            <button class="btn btn-sm ${ui.notifFilter==='unread'?'btn-primary':'btn-secondary'}" onclick="ui.notifFilter='unread';render()">Unread</button>
+            <button class="btn btn-secondary btn-sm" onclick="markAllRead()">Mark All Read</button>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          ${list.map(n => `
+            <div class="card flex items-center justify-between gap-3" style="background:${n.read?'var(--surface)':'var(--accent-soft)'};">
+              <div>
+                <div class="font-semibold text-sm">${esc(n.title)} ${!n.read?'<span class="badge badge-accent">New</span>':''}</div>
+                <div class="text-xs text-muted mt-1">${esc(n.body)} · ${formatDate(n.createdAt)}</div>
+              </div>
+              <div class="flex gap-1">
+                ${!n.read ? `<button class="btn btn-secondary btn-sm" onclick="markNotifRead('${n.id}')">Mark read</button>` : ''}
+                <button class="btn btn-ghost btn-sm" onclick="deleteNotif('${n.id}')">${icon('trash',14)}</button>
+              </div>
+            </div>
+          `).join('') || `<div class="empty-state">You're all caught up!</div>`}
+        </div>
+      `;
+    }
+
+    function renderSettingsPage() {
+      const u = currentUser();
+      return `
+        <h1 class="text-2xl font-bold mb-1">Settings & Appearance</h1>
+        <p class="text-sm text-muted mb-5">Customize your personal workspace theme without affecting classroom themes.</p>
+        <div class="card mb-5">
+          <h2 class="font-bold text-lg mb-1">Personal Workspace Themes (${PERSONAL_THEMES.length} Presets)</h2>
+          <p class="text-xs text-muted mb-4">Click any theme to apply it instantly to your personal experience.</p>
+          <div class="theme-grid">
+            ${PERSONAL_THEMES.map(t => `
+              <button class="theme-swatch ${u.personalTheme===t.id?'active':''}" onclick="setPersonalTheme('${t.id}')">
+                <div class="theme-preview" style="background:${t.bg};border-bottom:1px solid ${t.border};">
+                  <span class="badge" style="background:${t.accent};color:#fff;">${t.style}</span>
+                </div>
+                <div class="theme-meta">
+                  <div class="font-semibold text-xs truncate">${t.name}</div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="font-bold mb-3">Notification Preferences</h2>
+          <div class="flex flex-col gap-2 text-sm">
+            <label class="flex items-center gap-2"><input type="checkbox" ${u.notificationsEnabled?'checked':''} onchange="updatePref('notificationsEnabled',this.checked)"/> Enable in-app notification indicators</label>
+            <label class="flex items-center gap-2"><input type="checkbox" ${u.emailDigest?'checked':''} onchange="updatePref('emailDigest',this.checked)"/> Daily email summary digest (simulated)</label>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfilePage() {
+      const u = currentUser();
+      return `
+        <h1 class="text-2xl font-bold mb-5">Account & Profile</h1>
+        <div class="card" style="max-width:640px;">
+          <div class="flex items-center gap-4 mb-5">
+            ${renderAvatar(u, 'avatar-lg')}
+            <div>
+              <h2 class="font-bold text-xl">${esc(u.name)}</h2>
+              <div class="text-sm text-muted">${esc(u.email)}</div>
+              <label class="btn btn-secondary btn-sm mt-2" style="cursor:pointer;">
+                Upload Photo <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+              </label>
+            </div>
+          </div>
+          <form onsubmit="saveProfile(event)">
+            <div class="field"><label>Display Name</label><input class="input" name="name" value="${esc(u.name)}" required /></div>
+            <div class="field"><label>Bio</label><textarea class="textarea" name="bio">${esc(u.bio || '')}</textarea></div>
+            <div class="flex gap-2">
+              <button class="btn btn-primary" type="submit">Save Profile</button>
+              <button class="btn btn-secondary" type="button" onclick="logout()">Switch Account</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    // ---------- 18. ACTION MODALS & HANDLERS ----------
+    function openCreateClassroomModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Create New Classroom</h3>
+        <form onsubmit="createClassroom(event)">
+          <div class="field"><label>Classroom Name</label><input class="input" name="name" placeholder="e.g. Biology 101" required /></div>
+          <div class="field"><label>Subject</label><input class="input" name="subject" placeholder="e.g. Life Sciences" required /></div>
+          <div class="field"><label>Description</label><textarea class="textarea" name="description" required></textarea></div>
+          <div class="field"><label>Custom Class Code (optional)</label><input class="input" name="code" placeholder="Leave blank to auto-generate" /></div>
+          <div class="flex gap-2 mt-4" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Classroom</button>
+          </div>
+        </form>
+      `);
+    }
+    function createClassroom(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const code = (fd.get('code').trim() || Math.random().toString(36).slice(2, 8)).toUpperCase();
+      const c = {
+        id: uid('c'), ownerId: currentUser().id, name: fd.get('name').trim(),
+        subject: fd.get('subject').trim(), description: fd.get('description').trim(),
+        code, joinEnabled: true, requireApproval: false, inviteActive: true,
+        inviteToken: `lumina-${code.toLowerCase()}`, themeId: CLASSROOM_THEMES[Math.floor(Math.random() * CLASSROOM_THEMES.length)].id
+      };
+      state.classrooms.unshift(c);
+      saveState(); closeModal(); toast(`Classroom "${c.name}" created!`, 'success'); openClassroom(c.id);
+    }
+
+    function openJoinClassroomModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-2">Join a Classroom</h3>
+        <p class="text-xs text-muted mb-4">Enter a Class Code (e.g. <code>PHY110-LAB</code>) or paste an Invitation Link (e.g. <code>luminalearn://join/lumina-phy110-z3w8</code>).</p>
+        <form onsubmit="joinClassroom(event)">
+          <div class="field"><label>Class Code or Invitation Link</label><input class="input" name="code" placeholder="Enter code or link" required /></div>
+          <div class="flex gap-2 mt-3" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Join Classroom</button>
+          </div>
+        </form>
+      `);
+    }
+    function joinClassroom(e) {
+      e.preventDefault();
+      const raw = new FormData(e.target).get('code').trim();
+      const token = raw.includes('join/') ? raw.split('join/')[1] : null;
+      const c = state.classrooms.find(x => token ? (x.inviteToken === token && x.inviteActive) : x.code.toLowerCase() === raw.toLowerCase());
+      if (!c) return toast('Classroom not found or invite link inactive.', 'error');
+      if (!c.joinEnabled) return toast('Joining is currently disabled by the teacher.', 'error');
+      const existing = state.memberships.find(m => m.classroomId === c.id && m.userId === currentUser().id);
+      if (existing) return toast(`You are already ${existing.status} in ${c.name}.`, 'info');
+      const status = c.requireApproval ? 'pending' : 'approved';
+      state.memberships.push({ id: uid('m'), classroomId: c.id, userId: currentUser().id, status, joinedAt: todayStr(0) });
+      pushNotif(c.ownerId, 'join', `New Student ${status==='pending'?'Request':'Joined'}`, `${currentUser().name} ${status==='pending'?'requested to join':'joined'} ${c.name}.`);
+      saveState(); closeModal();
+      toast(status === 'pending' ? `Request sent to join "${c.name}".` : `Successfully joined "${c.name}"!`, 'success');
+      render();
+    }
+
+    function openCreateAssignmentModal(preClassId = '') {
+      const classes = getUserClassrooms();
+      if (!classes.length) return toast('Create a classroom first.', 'error');
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Create Assignment</h3>
+        <form onsubmit="createAssignment(event)">
+          <div class="field"><label>Classroom</label><select class="select" name="classroomId">${classes.map(c => `<option value="${c.id}" ${c.id===preClassId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+          <div class="field"><label>Title</label><input class="input" name="title" required /></div>
+          <div class="field"><label>Description</label><textarea class="textarea" name="description" required></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Due Date</label><input class="input" type="date" name="dueDate" value="${todayStr(7)}" required /></div>
+            <div class="field"><label>Points</label><input class="input" type="number" name="points" value="100" required /></div>
+          </div>
+          <div class="field"><label>Attachment Label (optional)</label><input class="input" name="attachment" placeholder="e.g. worksheet.pdf" /></div>
+          <div class="flex gap-2" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Publish Assignment</button>
+          </div>
+        </form>
+      `);
+    }
+    function createAssignment(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const a = {
+        id: uid('a'), classroomId: fd.get('classroomId'), ownerId: currentUser().id,
+        title: fd.get('title').trim(), description: fd.get('description').trim(),
+        dueDate: fd.get('dueDate'), points: Number(fd.get('points')),
+        attachment: fd.get('attachment').trim(), createdAt: todayStr(0)
+      };
+      state.assignments.unshift(a);
+      state.memberships.filter(m => m.classroomId === a.classroomId && m.status === 'approved')
+        .forEach(m => pushNotif(m.userId, 'assignment', `New Assignment: ${a.title}`, `Due ${formatDate(a.dueDate)}`));
+      saveState(); closeModal(); toast('Assignment published!', 'success'); render();
+    }
+
+    function openSubmitModal(assignmentId) {
+      const a = state.assignments.find(x => x.id === assignmentId);
+      const sub = state.submissions.find(s => s.assignmentId === assignmentId && s.studentId === currentUser().id);
+      openModal(`
+        <h3 class="text-lg font-bold mb-1">${esc(a.title)}</h3>
+        <p class="text-xs text-muted mb-4">Due ${formatDate(a.dueDate)} · ${a.points} points</p>
+        ${sub?.status === 'graded' ? `
+          <div class="card mb-4" style="background:var(--success-soft);border-color:var(--success);">
+            <div class="font-bold text-sm">Graded: ${sub.grade} / ${a.points}</div>
+            <div class="text-xs mt-1">${esc(sub.feedback || 'Great job!')}</div>
+          </div>
+        ` : ''}
+        <form onsubmit="submitWork(event,'${assignmentId}')">
+          <div class="field"><label>Your Response</label><textarea class="textarea" name="text" required>${esc(sub?.text || '')}</textarea></div>
+          <div class="field"><label>Attachment Filename (simulated upload)</label><input class="input" name="attachment" value="${esc(sub?.attachment || '')}" placeholder="e.g. my_solution.pdf" /></div>
+          <div class="flex gap-2" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
+            <button type="submit" class="btn btn-primary">${sub ? 'Update Submission' : 'Turn In Assignment'}</button>
+          </div>
+        </form>
+      `);
+    }
+    function submitWork(e, assignmentId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const existing = state.submissions.find(s => s.assignmentId === assignmentId && s.studentId === currentUser().id);
+      if (existing) {
+        existing.text = fd.get('text').trim(); existing.attachment = fd.get('attachment').trim(); existing.submittedAt = todayStr(0);
+      } else {
+        state.submissions.push({
+          id: uid('sub'), assignmentId, studentId: currentUser().id, status: 'submitted',
+          text: fd.get('text').trim(), attachment: fd.get('attachment').trim(), submittedAt: todayStr(0), grade: null, feedback: ''
+        });
+      }
+      const a = state.assignments.find(x => x.id === assignmentId);
+      pushNotif(a.ownerId, 'submission', `Submission: ${a.title}`, `${currentUser().name} submitted their work.`);
+      saveState(); closeModal(); toast('Work submitted successfully!', 'success'); render();
+    }
+
+    function openReviewSubmissionsModal(assignmentId) {
+      const a = state.assignments.find(x => x.id === assignmentId);
+      const subs = state.submissions.filter(s => s.assignmentId === assignmentId);
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Submissions — ${esc(a.title)}</h3>
+        ${subs.map(s => {
+          const st = userById(s.studentId);
+          return `
+            <div class="card mb-3">
+              <div class="flex items-center justify-between mb-2">
+                <strong class="text-sm">${esc(st?.name || 'Student')}</strong>
+                <span class="badge ${s.status==='graded'?'badge-success':'badge-info'}">${s.status}</span>
+              </div>
+              <p class="text-xs mb-2">${esc(s.text)}</p>
+              ${s.attachment ? `<div class="text-xs text-muted mb-2">Attachment: ${esc(s.attachment)}</div>` : ''}
+              <form class="flex gap-2 flex-wrap" onsubmit="gradeSubmission(event,'${s.id}',${a.points})">
+                <input class="input" type="number" name="grade" placeholder="Grade/${a.points}" value="${s.grade ?? ''}" max="${a.points}" style="width:110px;padding:7px;" required />
+                <input class="input flex-1" name="feedback" placeholder="Feedback..." value="${esc(s.feedback || '')}" style="padding:7px;" />
+                <button class="btn btn-primary btn-sm" type="submit">Save Grade</button>
+              </form>
+            </div>
+          `;
+        }).join('') || `<div class="text-sm text-muted">No submissions received yet.</div>`}
+        <div class="flex mt-3" style="justify-content:flex-end;"><button class="btn btn-secondary" onclick="closeModal()">Close</button></div>
+      `, true);
+    }
+    function gradeSubmission(e, subId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const s = state.submissions.find(x => x.id === subId);
+      s.grade = Number(fd.get('grade')); s.feedback = fd.get('feedback').trim(); s.status = 'graded';
+      pushNotif(s.studentId, 'grade', 'Assignment Graded', `You received ${s.grade} points.`);
+      saveState(); toast('Grade saved!', 'success'); closeModal(); render();
+    }
+
+    function openCreateAnnouncementModal(preClassId = '') {
+      const classes = getUserClassrooms();
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Post Announcement</h3>
+        <form onsubmit="createAnnouncement(event)">
+          <div class="field"><label>Classroom</label><select class="select" name="classroomId">${classes.map(c => `<option value="${c.id}" ${c.id===preClassId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+          <div class="field"><label>Title</label><input class="input" name="title" required /></div>
+          <div class="field"><label>Message</label><textarea class="textarea" name="body" required></textarea></div>
+          <div class="field"><label>Attachment (optional)</label><input class="input" name="attachment" placeholder="e.g. slides.pdf" /></div>
+          <label class="flex items-center gap-2 text-sm mb-3"><input type="checkbox" name="allowComments" checked /> Allow student comments</label>
+          <div class="flex gap-2" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Publish</button>
+          </div>
+        </form>
+      `);
+    }
+    function createAnnouncement(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.announcements.unshift({
+        id: uid('an'), classroomId: fd.get('classroomId'), authorId: currentUser().id,
+        pinned: false, allowComments: fd.get('allowComments') === 'on',
+        title: fd.get('title').trim(), body: fd.get('body').trim(),
+        attachment: fd.get('attachment').trim(), createdAt: todayStr(0)
+      });
+      saveState(); closeModal(); toast('Announcement posted!', 'success'); render();
+    }
+
+    function openCreateMeetingModal(preClassId = '') {
+      const classes = getUserClassrooms();
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Schedule Online Meeting</h3>
+        <form onsubmit="createMeeting(event)">
+          <div class="field"><label>Classroom</label><select class="select" name="classroomId">${classes.map(c => `<option value="${c.id}" ${c.id===preClassId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+          <div class="field"><label>Title</label><input class="input" name="title" required /></div>
+          <div class="field"><label>Description</label><textarea class="textarea" name="description"></textarea></div>
+          <div class="grid-3">
+            <div class="field"><label>Date</label><input class="input" type="date" name="date" value="${todayStr(2)}" required /></div>
+            <div class="field"><label>Start</label><input class="input" type="time" name="startTime" value="15:00" required /></div>
+            <div class="field"><label>End</label><input class="input" type="time" name="endTime" value="16:00" required /></div>
+          </div>
+          <div class="field"><label>Meeting Link (Google Meet / Teams)</label><input class="input" type="url" name="link" placeholder="https://meet.google.com/..." required /></div>
+          <div class="flex gap-2" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Schedule</button>
+          </div>
+        </form>
+      `);
+    }
+    function createMeeting(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.meetings.unshift({
+        id: uid('mt'), classroomId: fd.get('classroomId'), ownerId: currentUser().id,
+        title: fd.get('title').trim(), description: fd.get('description').trim(),
+        date: fd.get('date'), startTime: fd.get('startTime'), endTime: fd.get('endTime'), link: fd.get('link').trim()
+      });
+      saveState(); closeModal(); toast('Meeting scheduled!', 'success'); render();
+    }
+
+    function openCreateEventModal(scope = 'personal') {
+      const classes = getUserClassrooms();
+      const cats = scope === 'personal' ? ['Personal', 'Study', 'Birthday', 'Reminder'] : ['Homework', 'Project', 'Exam', 'Holiday', 'Celebration', 'Activity', 'Announcement'];
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Add ${scope === 'personal' ? 'Personal' : 'Classroom'} Event</h3>
+        <form onsubmit="createEvent(event,'${scope}')">
+          ${scope === 'classroom' ? `<div class="field"><label>Classroom</label><select class="select" name="classroomId">${classes.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>` : ''}
+          <div class="field"><label>Title</label><input class="input" name="title" required /></div>
+          <div class="field"><label>Description</label><textarea class="textarea" name="description"></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Date</label><input class="input" type="date" name="date" value="${todayStr(1)}" required /></div>
+            <div class="field"><label>Category</label><select class="select" name="category">${cats.map(c => `<option>${c}</option>`).join('')}</select></div>
+          </div>
+          <div class="flex gap-2" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Event</button>
+          </div>
+        </form>
+      `);
+    }
+    function createEvent(e, scope) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.events.push({
+        id: uid('ev'), scope, classroomId: scope === 'classroom' ? fd.get('classroomId') : null,
+        ownerId: currentUser().id, title: fd.get('title').trim(), description: fd.get('description').trim(),
+        date: fd.get('date'), startTime: '09:00', endTime: '10:00', category: fd.get('category'), reminder: 'None'
+      });
+      saveState(); closeModal(); toast('Event added to calendar!', 'success'); render();
+    }
+    function openEventDetail(id) {
+      const e = state.events.find(x => x.id === id);
+      if (!e) return;
+      const canDel = e.ownerId === currentUser().id;
+      openModal(`
+        <span class="badge badge-accent mb-2">${esc(e.category)} · ${e.scope}</span>
+        <h3 class="text-lg font-bold mb-1">${esc(e.title)}</h3>
+        <div class="text-xs text-muted mb-3">${formatDate(e.date)}</div>
+        <p class="text-sm mb-4">${esc(e.description || 'No description provided.')}</p>
+        <div class="flex gap-2" style="justify-content:flex-end;">
+          ${canDel ? `<button class="btn btn-danger btn-sm" onclick="deleteEvent('${e.id}')">Delete</button>` : ''}
+          <button class="btn btn-secondary btn-sm" onclick="closeModal()">Close</button>
+        </div>
+      `);
+    }
+
+    function openCreateNoteModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">New Private Note</h3>
+        <form onsubmit="createNote(event)">
+          <div class="field"><label>Title</label><input class="input" name="title" required /></div>
+          <div class="field"><label>Tag</label><input class="input" name="tag" value="General" /></div>
+          <div class="field"><label>Content</label><textarea class="textarea" name="content" required></textarea></div>
+          <div class="flex gap-2" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Note</button>
+          </div>
+        </form>
+      `);
+    }
+    function createNote(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.notes.unshift({ id: uid('n'), ownerId: currentUser().id, title: fd.get('title').trim(), tag: fd.get('tag').trim() || 'General', content: fd.get('content').trim(), pinned: false, updatedAt: todayStr(0) });
+      saveState(); closeModal(); toast('Private note saved!', 'success'); render();
+    }
+
+    // Small mutations
+    function deleteEvent(id) { state.events = state.events.filter(x => x.id !== id); saveState(); closeModal(); render(); toast('Event deleted.'); }
+    function deleteAssignment(id) { confirmAction('Delete Assignment?', 'This will remove the assignment and its submissions.', 'Delete', () => { state.assignments = state.assignments.filter(x => x.id !== id); saveState(); render(); toast('Assignment deleted.'); }); }
+    function deleteAnnouncement(id) { state.announcements = state.announcements.filter(x => x.id !== id); saveState(); render(); toast('Announcement removed.'); }
+    function togglePinAnnouncement(id) { const a = state.announcements.find(x => x.id === id); if (a) { a.pinned = !a.pinned; saveState(); render(); } }
+    function postComment(e, anId) { e.preventDefault(); state.comments.push({ id: uid('cm'), announcementId: anId, authorId: currentUser().id, text: new FormData(e.target).get('text').trim(), createdAt: todayStr(0) }); saveState(); render(); }
+    function deleteMeeting(id) { state.meetings = state.meetings.filter(x => x.id !== id); saveState(); render(); toast('Meeting cancelled.'); }
+    function handleJoinDecision(mId, status) {
+      const m = state.memberships.find(x => x.id === mId);
+      if (!m) return;
+      if (status === 'rejected') state.memberships = state.memberships.filter(x => x.id !== mId);
+      else m.status = 'approved';
+      saveState(); render(); toast(`Request ${status}.`, 'success');
+    }
+    function removeMember(mId) { state.memberships = state.memberships.filter(x => x.id !== mId); saveState(); render(); toast('Student removed.'); }
+    function saveClassCode(cId) { const val = document.getElementById('edit-class-code').value.trim().toUpperCase(); const c = classroomById(cId); if (c && val) { c.code = val; saveState(); render(); toast('Class code updated!', 'success'); } }
+    function regenClassCode(cId) { const c = classroomById(cId); if (c) { c.code = Math.random().toString(36).slice(2, 8).toUpperCase(); saveState(); render(); toast('Class code regenerated!', 'success'); } }
+    function toggleClassFlag(cId, key, val) { const c = classroomById(cId); if (c) { c[key] = val; saveState(); toast('Setting updated.'); } }
+    function updateClassDetails(e, cId) { e.preventDefault(); const fd = new FormData(e.target); const c = classroomById(cId); c.name = fd.get('name').trim(); c.subject = fd.get('subject').trim(); c.description = fd.get('description').trim(); saveState(); render(); toast('Classroom updated!', 'success'); }
+    function applyClassroomTheme(cId, themeId) { const c = classroomById(cId); if (c) { c.themeId = themeId; saveState(); render(); toast('Classroom theme applied!', 'success'); } }
+    function setPersonalTheme(themeId) { const u = currentUser(); u.personalTheme = themeId; applyPersonalTheme(themeId); saveState(); render(); toast('Personal theme updated!', 'success'); }
+    function updatePref(key, val) { currentUser()[key] = val; saveState(); toast('Preference saved.'); }
+    function saveProfile(e) { e.preventDefault(); const fd = new FormData(e.target); const u = currentUser(); u.name = fd.get('name').trim(); u.bio = fd.get('bio').trim(); saveState(); render(); toast('Profile saved!', 'success'); }
+    function handleAvatarUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { currentUser().avatarUrl = reader.result; saveState(); render(); toast('Profile photo updated!', 'success'); };
+      reader.readAsDataURL(file);
+    }
+    function addTodo(e) { e.preventDefault(); const fd = new FormData(e.target); state.todos.unshift({ id: uid('td'), ownerId: currentUser().id, title: fd.get('title').trim(), priority: fd.get('priority'), done: false, dueDate: todayStr(0) }); saveState(); render(); }
+    function toggleTodo(id) { const t = state.todos.find(x => x.id === id); if (t) { t.done = !t.done; saveState(); render(); } }
+    function deleteTodo(id) { state.todos = state.todos.filter(x => x.id !== id); saveState(); render(); }
+    function deleteNote(id) { state.notes = state.notes.filter(x => x.id !== id); saveState(); render(); }
+    function addReminder(e) { e.preventDefault(); const fd = new FormData(e.target); state.reminders.unshift({ id: uid('r'), ownerId: currentUser().id, text: fd.get('text').trim(), date: fd.get('date'), time: '' }); saveState(); render(); }
+    function deleteReminder(id) { state.reminders = state.reminders.filter(x => x.id !== id); saveState(); render(); }
+    function markNotifRead(id) { const n = state.notifications.find(x => x.id === id); if (n) { n.read = true; saveState(); render(); } }
+    function markAllRead() { state.notifications.filter(n => n.userId === currentUser().id).forEach(n => n.read = true); saveState(); render(); }
+    function deleteNotif(id) { state.notifications = state.notifications.filter(x => x.id !== id); saveState(); render(); }
+
+    function toggleTimer() {
+      if (ui.timerRunning) { clearInterval(ui.timerInterval); ui.timerRunning = false; render(); return; }
+      ui.timerRunning = true;
+      ui.timerInterval = setInterval(() => {
+        if (ui.timerSeconds > 0) { ui.timerSeconds--; if (ui.page === 'workspace') render(); }
+        else { clearInterval(ui.timerInterval); ui.timerRunning = false; toast('Focus session complete! Great work.', 'success'); render(); }
+      }, 1000);
+      render();
+    }
+    function resetTimer() { clearInterval(ui.timerInterval); ui.timerRunning = false; ui.timerSeconds = 25 * 60; render(); }
+
+    // ---------- 19. MAIN RENDER LOOP ----------
+    function render() {
+      const app = document.getElementById('app');
+      const u = currentUser();
+      if (!u) { app.innerHTML = renderAuth(); return; }
+      applyPersonalTheme(u.personalTheme);
+
+      let pageHtml = '';
+      if (ui.activeClassroomId) pageHtml = renderClassroomDetail();
+      else if (ui.page === 'dashboard') pageHtml = renderDashboard();
+      else if (ui.page === 'classrooms') pageHtml = renderClassroomsList();
+      else if (ui.page === 'assignments') pageHtml = renderAssignmentsPage();
+      else if (ui.page === 'calendar') pageHtml = renderCalendarPage();
+      else if (ui.page === 'meetings') pageHtml = renderMeetingsPage();
+      else if (ui.page === 'announcements') pageHtml = renderAnnouncementsPage();
+      else if (ui.page === 'workspace') pageHtml = renderWorkspacePage();
+      else if (ui.page === 'notifications') pageHtml = renderNotificationsPage();
+      else if (ui.page === 'settings') pageHtml = renderSettingsPage();
+      else if (ui.page === 'profile') pageHtml = renderProfilePage();
+
+      app.innerHTML = renderShell(pageHtml);
+    }
+
+    // Boot
+    render();
+  </script>
+</body>
+</html>
